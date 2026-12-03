@@ -1,0 +1,65 @@
+{
+  "info": {
+    "_postman_id": "hku-genai-gemini-enterprise-agent-platform-glm-service-api-(students)",
+    "name": "Gemini Enterprise Agent Platform GLM Service API (Students)",
+    "description": "Generated for direct use with HKU GenAI Student APIs. Set apiKey in the environment; never save a real key to source control.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.hku.hk/vertexai/student",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "secret"
+    }
+  ],
+  "item": [
+    {
+      "name": "Chat Completions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/chat/completions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "chat",
+            "completions"
+          ]
+        },
+        "description": "Creates a completion for the chat message / image generation",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"zai-org/glm-5.2-maas\",\n  \"stream\": true,\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Summer travel plan to Paris\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

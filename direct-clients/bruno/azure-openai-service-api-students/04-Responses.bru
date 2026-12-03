@@ -1,0 +1,19 @@
+meta {
+  name: Responses
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/v1/responses
+}
+
+headers {
+  api-key: {{apiKey}}
+  Accept: application/json
+}
+
+body:json {
+  "model": "{{model_responses}}",
+    "input": "This is a test"
+}

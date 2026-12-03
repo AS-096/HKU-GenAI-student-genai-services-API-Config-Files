@@ -1,0 +1,1297 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Azure OpenAI Service API (Students)",
+    "version": "1.0",
+    "description": "Cleaned direct-use OpenAPI bundle derived from the HKU Developer Portal reference. Source documents are owned by HKU or the applicable rights holders and are not owned by this repository."
+  },
+  "servers": [
+    {
+      "url": "https://api.hku.hk/openai/student"
+    }
+  ],
+  "paths": {
+    "/deployments/{deployment-id}/embeddings": {
+      "post": {
+        "summary": "Embeddings",
+        "description": "Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.",
+        "operationId": "embeddings_create",
+        "parameters": [
+          {
+            "name": "deployment-id",
+            "in": "path",
+            "description": "Acceptable values: text-embedding-ada-002, text-embedding-3-small, text-embedding-3-large",
+            "required": true,
+            "schema": {
+              "enum": [
+                "text-embedding-ada-002",
+                "text-embedding-3-small",
+                "text-embedding-3-large"
+              ],
+              "type": "string",
+              "default": "text-embedding-3-small",
+              "example": "ada-search-index-v1"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "Possible value: 2025-04-01-preview",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2025-04-01-preview"
+              ],
+              "type": "string",
+              "description": "api version",
+              "default": "2025-04-01-preview",
+              "example": "2023-03-15-preview"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "input"
+                ],
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "default": "",
+                        "nullable": true,
+                        "example": "This is a test."
+                      },
+                      {
+                        "maxItems": 2048,
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "minLength": 1,
+                          "type": "string",
+                          "example": "This is a test."
+                        }
+                      }
+                    ],
+                    "description": "Input text to get embeddings for, encoded as a string. To get embeddings for multiple inputs in a single request, pass an array of strings. Each input must not exceed 2048 tokens in length.\nUnless you are embedding code, we suggest replacing newlines (\\n) in your input with a single space, as we have observed inferior results when newlines are present."
+                  },
+                  "user": {
+                    "type": "string",
+                    "description": "A unique identifier representing your end-user, which can help monitoring and detecting abuse."
+                  },
+                  "input_type": {
+                    "type": "string",
+                    "description": "input type of embedding search to use",
+                    "example": "query"
+                  },
+                  "model": {
+                    "type": "string",
+                    "description": "ID of the model to use. You can use the Models_List operation to see all of your available models, or see our Models_Get overview for descriptions of them."
+                  }
+                }
+              },
+              "example": {
+                "input": "The food was delicious and the waiter..."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "object",
+                    "model",
+                    "data",
+                    "usage"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "object": {
+                      "type": "string"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "required": [
+                          "index",
+                          "object",
+                          "embedding"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "index": {
+                            "type": "integer"
+                          },
+                          "object": {
+                            "type": "string"
+                          },
+                          "embedding": {
+                            "type": "array",
+                            "items": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "usage": {
+                      "required": [
+                        "prompt_tokens",
+                        "total_tokens"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "prompt_tokens": {
+                          "type": "integer"
+                        },
+                        "total_tokens": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "object": "string",
+                  "model": "string",
+                  "data": [
+                    {
+                      "index": 0,
+                      "object": "string",
+                      "embedding": [
+                        0
+                      ]
+                    }
+                  ],
+                  "usage": {
+                    "prompt_tokens": 0,
+                    "total_tokens": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deployments/{deployment-id}/chat/completions": {
+      "post": {
+        "summary": "Chat completions",
+        "description": "Creates a completion for the chat message",
+        "operationId": "ChatCompletions_Create",
+        "parameters": [
+          {
+            "name": "deployment-id",
+            "in": "path",
+            "description": "Acceptable values: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, o4-mini, gpt-5-nano, gpt-5-mini, gpt-5-chat, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra",
+            "required": true,
+            "schema": {
+              "enum": [
+                "gpt-4.1-nano",
+                "gpt-4.1-mini",
+                "gpt-4.1",
+                "gpt-5-nano",
+                "gpt-5-mini",
+                "gpt-5.1",
+                "gpt-5.4",
+                "gpt-5.5",
+                "gpt-6-luna",
+                "gpt-6.1-terra",
+                "gpt-6.2-sol",
+                "gpt-6.2-astra"
+              ],
+              "type": "string",
+              "description": "Deployment id of the model which was deployed.",
+              "default": "gpt-6-luna"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "Possible value: 2025-04-01-preview",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2025-04-01-preview"
+              ],
+              "type": "string",
+              "description": "api version",
+              "default": "2025-04-01-preview",
+              "example": "2023-03-15-preview"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "messages"
+                ],
+                "type": "object",
+                "properties": {
+                  "messages": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "required": [
+                        "role",
+                        "content"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "system",
+                            "user",
+                            "assistant"
+                          ],
+                          "type": "string",
+                          "description": "The role of the author of this message."
+                        },
+                        "content": {
+                          "type": "string",
+                          "description": "The contents of the message"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "The name of the user in a multi-user chat"
+                        }
+                      }
+                    },
+                    "description": "The messages to generate chat completions for, in the chat format."
+                  },
+                  "temperature": {
+                    "maximum": 2,
+                    "minimum": 0,
+                    "type": "number",
+                    "description": "What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.\nWe generally recommend altering this or `top_p` but not both.",
+                    "default": 1,
+                    "nullable": true,
+                    "example": 1
+                  },
+                  "top_p": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": "number",
+                    "description": "An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.\nWe generally recommend altering this or `temperature` but not both.",
+                    "default": 1,
+                    "nullable": true,
+                    "example": 1
+                  },
+                  "n": {
+                    "maximum": 128,
+                    "minimum": 1,
+                    "type": "integer",
+                    "description": "How many chat completion choices to generate for each input message.",
+                    "default": 1,
+                    "nullable": true,
+                    "example": 1
+                  },
+                  "stream": {
+                    "type": "boolean",
+                    "description": "If set, partial message deltas will be sent, like in ChatGPT. Tokens will be sent as data-only server-sent events as they become available, with the stream terminated by a `data: [DONE]` message.",
+                    "default": false,
+                    "nullable": true
+                  },
+                  "stop": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      {
+                        "maxItems": 4,
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Array minimum size of 1 and maximum of 4"
+                      }
+                    ],
+                    "description": "Up to 4 sequences where the API will stop generating further tokens.",
+                    "default": null
+                  },
+                  "max_tokens": {
+                    "type": "integer",
+                    "description": "The maximum number of tokens allowed for the generated answer. By default, the number of tokens the model can return will be (4096 - prompt tokens).",
+                    "default": "inf"
+                  },
+                  "presence_penalty": {
+                    "maximum": 2,
+                    "minimum": -2,
+                    "type": "number",
+                    "description": "Number between -2.0 and 2.0. Positive values penalize new tokens based on whether they appear in the text so far, increasing the model's likelihood to talk about new topics.",
+                    "default": 0
+                  },
+                  "frequency_penalty": {
+                    "maximum": 2,
+                    "minimum": -2,
+                    "type": "number",
+                    "description": "Number between -2.0 and 2.0. Positive values penalize new tokens based on their existing frequency in the text so far, decreasing the model's likelihood to repeat the same line verbatim.",
+                    "default": 0
+                  },
+                  "logit_bias": {
+                    "type": "object",
+                    "description": "Modify the likelihood of specified tokens appearing in the completion. Accepts a json object that maps tokens (specified by their token ID in the tokenizer) to an associated bias value from -100 to 100. Mathematically, the bias is added to the logits generated by the model prior to sampling. The exact effect will vary per model, but values between -1 and 1 should decrease or increase likelihood of selection; values like -100 or 100 should result in a ban or exclusive selection of the relevant token.",
+                    "nullable": true
+                  },
+                  "user": {
+                    "type": "string",
+                    "description": "A unique identifier representing your end-user, which can help Azure OpenAI to monitor and detect abuse.",
+                    "example": "user-1234"
+                  }
+                }
+              },
+              "example": {
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "Hello!"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "id",
+                    "object",
+                    "created",
+                    "model",
+                    "choices"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "object": {
+                      "type": "string"
+                    },
+                    "created": {
+                      "type": "integer",
+                      "format": "unixtime"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "index": {
+                            "type": "integer"
+                          },
+                          "message": {
+                            "required": [
+                              "role",
+                              "content"
+                            ],
+                            "type": "object",
+                            "properties": {
+                              "role": {
+                                "enum": [
+                                  "system",
+                                  "user",
+                                  "assistant"
+                                ],
+                                "type": "string",
+                                "description": "The role of the author of this message."
+                              },
+                              "content": {
+                                "type": "string",
+                                "description": "The contents of the message"
+                              }
+                            }
+                          },
+                          "finish_reason": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "usage": {
+                      "required": [
+                        "prompt_tokens",
+                        "completion_tokens",
+                        "total_tokens"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "prompt_tokens": {
+                          "type": "integer"
+                        },
+                        "completion_tokens": {
+                          "type": "integer"
+                        },
+                        "total_tokens": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "id": "chatcmpl-123",
+                  "object": "chat.completion",
+                  "created": 1677652288,
+                  "choices": [
+                    {
+                      "index": 0,
+                      "message": {
+                        "role": "assistant",
+                        "content": "\n\nHello there, how may I assist you today?"
+                      },
+                      "finish_reason": "stop"
+                    }
+                  ],
+                  "usage": {
+                    "prompt_tokens": 9,
+                    "completion_tokens": 12,
+                    "total_tokens": 21
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{deployment-id}/images/generations": {
+      "post": {
+        "summary": "Image Generations",
+        "description": "Request an image with caption, for generation of image.",
+        "operationId": "69aa9efc6e79476c5ff71aa0",
+        "parameters": [
+          {
+            "name": "deployment-id",
+            "in": "path",
+            "description": "Acceptable values: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst",
+            "required": true,
+            "schema": {
+              "enum": [
+                "gpt-image-1.5",
+                "gpt-image-2",
+                "gpt-image-2.5-flare",
+                "gpt-image-2.5-sunburst"
+              ],
+              "type": "string",
+              "description": "Deployment id of the model which was deployed.",
+              "default": "gpt-image-2.5-flare"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "Possible value: 2025-04-01-preview",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2025-04-01-preview"
+              ],
+              "type": "string",
+              "description": "api version",
+              "default": "2025-04-01-preview",
+              "example": "2023-03-15-preview"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/gpt-image-request-body"
+              },
+              "example": {
+                "prompt": "A multi-colored umbrella on the beach, disposable camera",
+                "size": "1024x1024",
+                "quality": "high"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/gpt-image-response-body-sample"
+                },
+                "example": {
+                  "created": 1772789986,
+                  "background": "opaque",
+                  "data": [
+                    {
+                      "b64_json": "base64"
+                    }
+                  ],
+                  "output_format": "png",
+                  "quality": "high",
+                  "size": "1024x1024",
+                  "usage": {
+                    "input_tokens": 16,
+                    "input_tokens_details": {
+                      "image_tokens": 0,
+                      "text_tokens": 16
+                    },
+                    "output_tokens": 4500,
+                    "output_tokens_details": {
+                      "image_tokens": 4160,
+                      "text_tokens": 340
+                    },
+                    "total_tokens": 4516
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/responses": {
+      "post": {
+        "summary": "Responses",
+        "description": "Creates a response for the chat message",
+        "operationId": "69aaa1d052b3f181ac626e93",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/response-api-request-body-sample"
+              },
+              "example": {
+                "model": "gpt-4.1-nano",
+                "input": "This is a test"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "id",
+                    "object",
+                    "created",
+                    "model",
+                    "choices"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "object": {
+                      "type": "string"
+                    },
+                    "created": {
+                      "type": "integer",
+                      "format": "unixtime"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "index": {
+                            "type": "integer"
+                          },
+                          "message": {
+                            "required": [
+                              "role",
+                              "content"
+                            ],
+                            "type": "object",
+                            "properties": {
+                              "role": {
+                                "enum": [
+                                  "system",
+                                  "user",
+                                  "assistant"
+                                ],
+                                "type": "string",
+                                "description": "The role of the author of this message."
+                              },
+                              "content": {
+                                "type": "string",
+                                "description": "The contents of the message"
+                              }
+                            }
+                          },
+                          "finish_reason": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "usage": {
+                      "required": [
+                        "prompt_tokens",
+                        "completion_tokens",
+                        "total_tokens"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "prompt_tokens": {
+                          "type": "integer"
+                        },
+                        "completion_tokens": {
+                          "type": "integer"
+                        },
+                        "total_tokens": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "id": "chatcmpl-123",
+                  "object": "chat.completion",
+                  "created": 1677652288,
+                  "choices": [
+                    {
+                      "index": 0,
+                      "message": {
+                        "role": "assistant",
+                        "content": "\n\nHello there, how may I assist you today?"
+                      },
+                      "finish_reason": "stop"
+                    }
+                  ],
+                  "usage": {
+                    "prompt_tokens": 9,
+                    "completion_tokens": 12,
+                    "total_tokens": 21
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{deployment-id}/images/edits": {
+      "post": {
+        "summary": "Image Edits",
+        "description": "Image Edits",
+        "operationId": "image-edits",
+        "parameters": [
+          {
+            "name": "deployment-id",
+            "in": "path",
+            "description": "Acceptable values: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst",
+            "required": true,
+            "schema": {
+              "enum": [
+                "gpt-image-1.5",
+                "gpt-image-2",
+                "gpt-image-2.5-flare",
+                "gpt-image-2.5-sunburst"
+              ],
+              "type": "string",
+              "default": "gpt-image-2.5-flare"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "2025-04-01-preview",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2025-04-01-preview"
+              ],
+              "type": "string",
+              "default": "2025-04-01-preview"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/gpt-image-edit-request-body-sample"
+              },
+              "example": {
+                "image": {
+                  "data": "<base64-image-data>",
+                  "contentType": "image/png",
+                  "fileName": "input.png"
+                },
+                "prompt": "Remove the object in the center",
+                "size": "1024x1024",
+                "quality": "high",
+                "n": 1,
+                "output_format": "png",
+                "output_compression": 100
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "errorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "param": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "gpt-image-request-body": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "Prompt - Prompt that has been created from image generations",
+            "example": "A multi-colored umbrella on the beach, disposable camera"
+          },
+          "size": {
+            "type": "integer",
+            "description": "Size - Image size to be generated: 1024x1024, 1024x1536, or 1536x1024",
+            "example": "1024x1024"
+          },
+          "quality": {
+            "type": "string",
+            "description": "Acceptable values: low, medium, high",
+            "example": "high"
+          }
+        }
+      },
+      "gpt-image-stream-request-body-sample": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "Prompt - Prompt that has been created from image generations",
+            "example": "A multi-colored umbrella on the beach, disposable camera"
+          },
+          "size": {
+            "type": "string",
+            "description": "Size - Image size to be generated: 1024x1024, 1024x1536, or 1536x1024",
+            "example": "1024x1024"
+          },
+          "quality": {
+            "type": "string",
+            "description": "Acceptable values: low, medium, high",
+            "example": "high"
+          },
+          "partial_images": {
+            "type": "integer",
+            "description": "Controls how many intermediate images (0-3) are returned before the final result",
+            "example": "3"
+          },
+          "stream": {
+            "type": "boolean",
+            "description": "Acceptable values: false, true",
+            "example": "true"
+          }
+        }
+      },
+      "gpt-image-response-body-sample": {
+        "required": [
+          "created",
+          "background",
+          "data",
+          "output_format",
+          "quality",
+          "size",
+          "usage"
+        ],
+        "type": "object",
+        "properties": {
+          "created": {
+            "type": "integer",
+            "description": "Unix timestamp (in seconds) indicating when the image was generated."
+          },
+          "background": {
+            "type": "string",
+            "description": "Background type or fill mode for the generated image. Example: \"opaque\" for a non-transparent background."
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "required": [
+                "b64_json"
+              ],
+              "type": "object",
+              "properties": {
+                "b64_json": {
+                  "type": "string",
+                  "description": "Base64-encoded image data (the actual image content)."
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "List of generated image payloads."
+          },
+          "output_format": {
+            "enum": [
+              "png",
+              "jpeg",
+              "jpg",
+              "webp"
+            ],
+            "type": "string",
+            "description": "File format of the generated image.",
+            "example": "png"
+          },
+          "quality": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "type": "string",
+            "description": "Requested quality level for the generated image (implementation-specific).",
+            "example": "high"
+          },
+          "size": {
+            "type": "string",
+            "description": "Dimensions of the generated image in WIDTHxHEIGHT format.",
+            "example": "1024x1024"
+          },
+          "usage": {
+            "required": [
+              "input_tokens",
+              "input_tokens_details",
+              "output_tokens",
+              "output_tokens_details",
+              "total_tokens"
+            ],
+            "type": "object",
+            "properties": {
+              "input_tokens": {
+                "type": "integer",
+                "description": "Total number of tokens consumed by the input (text + images)."
+              },
+              "input_tokens_details": {
+                "required": [
+                  "image_tokens",
+                  "text_tokens"
+                ],
+                "type": "object",
+                "properties": {
+                  "image_tokens": {
+                    "type": "integer",
+                    "description": "Number of tokens attributed to input images."
+                  },
+                  "text_tokens": {
+                    "type": "integer",
+                    "description": "Number of tokens attributed to input text."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Breakdown of input token usage."
+              },
+              "output_tokens": {
+                "type": "integer",
+                "description": "Total number of tokens consumed by the output (text + images)."
+              },
+              "output_tokens_details": {
+                "required": [
+                  "image_tokens",
+                  "text_tokens"
+                ],
+                "type": "object",
+                "properties": {
+                  "image_tokens": {
+                    "type": "integer",
+                    "description": "Number of tokens attributed to generated images."
+                  },
+                  "text_tokens": {
+                    "type": "integer",
+                    "description": "Number of tokens attributed to generated text (if any)."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Breakdown of output token usage."
+              },
+              "total_tokens": {
+                "type": "integer",
+                "description": "Total number of tokens used by the request and response combined."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Token usage statistics for this request/response."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response schema for an image generation request."
+      },
+      "response-api-request-body-sample": {
+        "required": [
+          "model",
+          "input"
+        ],
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Acceptable values: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.3-codex, gpt-5.4"
+          },
+          "input": {
+            "type": "string",
+            "description": "Message"
+          }
+        }
+      },
+      "gpt-image-edit-multiple-files-request-body-sample": {
+        "required": [
+          "image",
+          "prompt"
+        ],
+        "type": "object",
+        "properties": {
+          "image": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "required": [
+                "data",
+                "contentType"
+              ],
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string",
+                  "description": "Base64-encoded image data. A data URI prefix such as data:image/png;base64, is also accepted.",
+                  "unrecognizedKeywords": {
+                    "unrecognizedKeywords": {
+                      "unrecognizedKeywords": {
+                        "contentEncoding": "base64"
+                      }
+                    }
+                  }
+                },
+                "contentType": {
+                  "enum": [
+                    "image/png",
+                    "image/jpeg"
+                  ],
+                  "type": "string",
+                  "description": "MIME type of the image."
+                },
+                "fileName": {
+                  "type": "string",
+                  "description": "Optional filename used when forwarding the image. Defaults to input.png or input.jpg."
+                }
+              }
+            },
+            "description": "One or more PNG or JPEG images to edit. Images are forwarded to Azure OpenAI as multipart image[] fields."
+          },
+          "prompt": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Text instructions describing how the input image or images should be edited."
+          },
+          "size": {
+            "type": "string",
+            "description": "Dimensions of the generated image, such as 1024x1024.",
+            "example": "1024x1024"
+          },
+          "quality": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "type": "string",
+            "description": "Controls the rendering quality and generation latency."
+          },
+          "n": {
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Number of edited images to generate.",
+            "default": 1
+          },
+          "output_format": {
+            "enum": [
+              "png",
+              "jpeg"
+            ],
+            "type": "string",
+            "description": "Format of the generated image.",
+            "default": "png"
+          },
+          "output_compression": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer",
+            "description": "JPEG compression level. Higher values produce greater compression."
+          }
+        }
+      },
+      "gpt-image-edit-request-body-sample": {
+        "required": [
+          "image",
+          "prompt"
+        ],
+        "type": "object",
+        "properties": {
+          "image": {
+            "required": [
+              "data",
+              "contentType"
+            ],
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "string",
+                "description": "Base64-encoded PNG or JPEG image data. A data URL prefix is also accepted."
+              },
+              "contentType": {
+                "enum": [
+                  "image/png",
+                  "image/jpeg"
+                ],
+                "type": "string",
+                "description": "MIME type of the image. Supported values are image/png and image/jpeg."
+              },
+              "fileName": {
+                "type": "string",
+                "description": "Optional file name for the source image, such as input.png."
+              }
+            },
+            "description": "The source image to edit, encoded as base64."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Instruction describing how the image should be edited."
+          },
+          "size": {
+            "type": "string",
+            "description": "Output image dimensions, for example 1024x1024."
+          },
+          "quality": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "auto"
+            ],
+            "type": "string",
+            "description": "Requested image quality."
+          },
+          "n": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Number of images to generate."
+          },
+          "output_format": {
+            "enum": [
+              "png",
+              "jpeg",
+              "webp"
+            ],
+            "type": "string",
+            "description": "Format of the generated image."
+          },
+          "output_compression": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer",
+            "description": "Compression level for the output image. Higher values generally produce smaller files."
+          }
+        },
+        "description": "Request payload for editing an image using Azure OpenAI."
+      },
+      "gpt-image-mask-request-body-sample": {
+        "required": [
+          "image",
+          "prompt"
+        ],
+        "type": "object",
+        "properties": {
+          "image": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "required": [
+                "data",
+                "contentType"
+              ],
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string",
+                  "description": "Base64-encoded PNG or JPEG image data. A data URI prefix is also accepted.",
+                  "unrecognizedKeywords": {
+                    "unrecognizedKeywords": {
+                      "unrecognizedKeywords": {
+                        "contentEncoding": "base64"
+                      }
+                    }
+                  }
+                },
+                "contentType": {
+                  "enum": [
+                    "image/png",
+                    "image/jpeg"
+                  ],
+                  "type": "string",
+                  "description": "MIME type of the image."
+                },
+                "fileName": {
+                  "type": "string",
+                  "description": "Optional filename for the image."
+                }
+              }
+            },
+            "description": "One or more PNG or JPEG images to edit. Each image is forwarded to Azure OpenAI as an image[] multipart field."
+          },
+          "mask": {
+            "required": [
+              "data",
+              "contentType"
+            ],
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "string",
+                "description": "Base64-encoded PNG mask data. A data URI prefix is also accepted.",
+                "unrecognizedKeywords": {
+                  "unrecognizedKeywords": {
+                    "unrecognizedKeywords": {
+                      "contentEncoding": "base64"
+                    }
+                  }
+                }
+              },
+              "contentType": {
+                "type": "string",
+                "description": "The mask MIME type. Must be image/png.",
+                "unrecognizedKeywords": {
+                  "unrecognizedKeywords": {
+                    "unrecognizedKeywords": {
+                      "const": "image/png"
+                    }
+                  }
+                }
+              },
+              "fileName": {
+                "type": "string",
+                "description": "Optional mask filename."
+              }
+            },
+            "description": "Optional PNG mask. Transparent pixels identify the areas to edit. The mask must have the same dimensions as the input image."
+          },
+          "prompt": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Instructions describing the requested image edit."
+          },
+          "size": {
+            "type": "string",
+            "description": "Output image dimensions, for example 1024x1024.",
+            "example": "1024x1024"
+          },
+          "quality": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "type": "string",
+            "description": "Image quality setting."
+          },
+          "n": {
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Number of edited images to generate.",
+            "default": 1
+          },
+          "output_format": {
+            "enum": [
+              "png",
+              "jpeg"
+            ],
+            "type": "string",
+            "description": "Output image format.",
+            "default": "png"
+          },
+          "output_compression": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer",
+            "description": "JPEG compression level from 0 to 100."
+          },
+          "stream": {
+            "type": "boolean",
+            "description": "Whether to stream partial image results."
+          },
+          "partial_images": {
+            "maximum": 3,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Number of partial images returned when streaming."
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "apiKeyHeader": {
+        "type": "apiKey",
+        "name": "api-key",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKeyHeader": []
+    }
+  ]
+}

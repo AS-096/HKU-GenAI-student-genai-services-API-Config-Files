@@ -1,0 +1,469 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Microsoft Foundry DeepSeek Service API (Students)",
+    "version": "1.0",
+    "description": "Cleaned direct-use OpenAPI bundle derived from the HKU Developer Portal reference. Source documents are owned by HKU or the applicable rights holders and are not owned by this repository."
+  },
+  "servers": [
+    {
+      "url": "https://api.hku.hk/foundry/student"
+    }
+  ],
+  "paths": {
+    "/models/chat/completions": {
+      "post": {
+        "summary": "Chat Completions",
+        "description": "Creates a completion for the chat message",
+        "operationId": "ChatCompletions_Create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "model": "DeepSeek-V3.2",
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "You are a helpful assistant."
+                  },
+                  {
+                    "role": "user",
+                    "content": "How many languages are in the world?"
+                  }
+                ],
+                "temperature": 0,
+                "top_p": 1,
+                "max_tokens": 2048
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeepSeek-R1-Sample-Response200"
+                },
+                "example": {
+                  "id": "0a1234b5de6789f01gh2i345j6789klm",
+                  "object": "chat.completion",
+                  "created": 1718726686,
+                  "model": "DeepSeek-R1",
+                  "choices": [
+                    {
+                      "index": 0,
+                      "message": {
+                        "role": "assistant",
+                        "content": "\nOkay, the user is asking how many languages exist in the world. I need to provide a clear and accurate answer. Let's start by recalling the general consensus from linguistic sources... (Truncated for brevity)\n\nGenerally, estimates hover around 7,000 languages worldwide."
+                      },
+                      "finish_reason": "stop"
+                    }
+                  ],
+                  "usage": {
+                    "prompt_tokens": 11,
+                    "completion_tokens": 886,
+                    "total_tokens": 897
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openai/v1/responses": {
+      "post": {
+        "summary": "Responses",
+        "operationId": "responses",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeepSeek-Responses-RequestBody"
+              },
+              "example": {
+                "model": "DeepSeek-V4-Flash",
+                "input": "This is a test"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "errorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "param": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "DeepSeek-R1-Sample-RequestBody": {
+        "required": [
+          "messages"
+        ],
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Model name being requested, e.g. 'DeepSeek-R1'"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "required": [
+                "role",
+                "content"
+              ],
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "description": "Role of the message in the conversation (system, user, assistant)."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Actual text content of the message."
+                }
+              }
+            },
+            "description": "Array of role-content pairs that form the conversation so far."
+          },
+          "max_tokens": {
+            "type": "integer",
+            "description": "Optional limit on the maximum number of tokens in the generated response."
+          }
+        },
+        "description": "Sample request body for DeepSeek-R1. Note: \"model\" can be overridden by the deployment parameter in the URL; \"max_tokens\" is optional and can be used to limit the length of the completion."
+      },
+      "DeepSeek-R1-Sample-Response200": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique ID for the completion request."
+          },
+          "object": {
+            "type": "string",
+            "description": "Type of the return object, e.g. 'chat.completion'."
+          },
+          "created": {
+            "type": "integer",
+            "description": "Unix timestamp (in seconds) for when the completion was created."
+          },
+          "model": {
+            "type": "string",
+            "description": "Which model produced this completion, e.g. 'DeepSeek-R1'."
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "description": "Index of this completion in the returned list."
+                },
+                "message": {
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "description": "The role, typically 'assistant' for returned messages."
+                    },
+                    "content": {
+                      "type": "string",
+                      "description": "The generated text from the assistant."
+                    }
+                  }
+                },
+                "finish_reason": {
+                  "type": "string",
+                  "description": "Why the model stopped generating, e.g. 'stop'."
+                }
+              }
+            },
+            "description": "The actual completions. Each item includes the assistant's message."
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "prompt_tokens": {
+                "type": "integer"
+              },
+              "completion_tokens": {
+                "type": "integer"
+              },
+              "total_tokens": {
+                "type": "integer"
+              }
+            },
+            "description": "Information about token usage."
+          }
+        },
+        "description": "Sample 200 response for DeepSeek-R1 Chat Completion. Contains metadata (id, model, usage) and the assistant’s response in choices.",
+        "example": {
+          "id": "abcdef123456",
+          "object": "chat.completion",
+          "created": 1718726686,
+          "model": "DeepSeek-R1",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Hello! How can I help you today?"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 8,
+            "total_tokens": 18
+          }
+        }
+      },
+      "DeepSeek-V4-Sample-Request-Body": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "The model to use for the request, for example `DeepSeek-V4-Flash`."
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "required": [
+                "role",
+                "content"
+              ],
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "description": "The role of the message author, such as `system`, `user`, or `assistant`."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "The text content of the message."
+                }
+              },
+              "description": "A single message in the conversation."
+            },
+            "description": "A list of messages that make up the conversation."
+          },
+          "thinking": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "enabled",
+                  "disabled"
+                ],
+                "type": "string",
+                "description": "Whether thinking mode is enabled or disabled."
+              }
+            },
+            "description": "Controls whether the model's thinking mode is enabled or disabled. When thinking is set to `disabled`, `reasoning_effort` may be disregarded."
+          },
+          "reasoning_effort": {
+            "enum": [
+              "none",
+              "high",
+              "max"
+            ],
+            "type": "string",
+            "description": "Controls the amount of reasoning effort used by the model. Accepted values are `none`, `high`, or `max`. When `thinking.type` is set to `disabled`, this value may be disregarded."
+          }
+        },
+        "description": "Request body for creating a chat completion using the specified model, messages, thinking mode, and reasoning effort."
+      },
+      "DeepSeek-V3-Sample-Response200": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string"
+          },
+          "created": {
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer"
+                },
+                "message": {
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "finish_reason": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "prompt_tokens": {
+                "type": "integer"
+              },
+              "completion_tokens": {
+                "type": "integer"
+              },
+              "total_tokens": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "description": "Sample 200 response for DeepSeek-V3.2 Chat Completion. Contains metadata (id, model, usage) and the assistant’s response in choices.",
+        "example": {
+          "id": "v3reply-xyz123",
+          "object": "chat.completion",
+          "created": 1718726687,
+          "model": "DeepSeek-V3",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Hello! This is DeepSeek-V3. What can I do for you?"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 12,
+            "completion_tokens": 12,
+            "total_tokens": 24
+          }
+        }
+      },
+      "DeepSeek-V3-Sample-RequestBody": {
+        "required": [
+          "messages"
+        ],
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Model name being requested, e.g. 'DeepSeek-V3.2'"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "required": [
+                "role",
+                "content"
+              ],
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "description": "Role of the message in the conversation (system, user, assistant)."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Actual text content of the message."
+                }
+              }
+            },
+            "description": "Array of role-content pairs that form the conversation so far."
+          },
+          "temperature": {
+            "type": "number",
+            "description": "A value between 0 to 1. A lower temperature results in more predictable and focused responses, while a higher temperature encourages more diverse and potentially creative outputs."
+          },
+          "top_p": {
+            "type": "number",
+            "description": "A value between 0 to 1. Top-p, or nucleus sampling, determines the range of tokens the model considers when generating each word."
+          },
+          "max_tokens": {
+            "type": "integer",
+            "description": "Optional limit on the maximum number of tokens in the generated response."
+          }
+        },
+        "description": "Sample request body for DeepSeek-V3.2. Structure is the same as DeepSeek-R1, but default model is \"DeepSeek-V3.2.\"",
+        "example": {
+          "model": "DeepSeek-V3",
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant."
+            },
+            {
+              "role": "user",
+              "content": "Hey, can you tell me about..."
+            }
+          ],
+          "max_tokens": 2048
+        }
+      },
+      "DeepSeek-Responses-RequestBody": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "input": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "apiKeyHeader": {
+        "type": "apiKey",
+        "name": "api-key",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKeyHeader": []
+    }
+  ]
+}

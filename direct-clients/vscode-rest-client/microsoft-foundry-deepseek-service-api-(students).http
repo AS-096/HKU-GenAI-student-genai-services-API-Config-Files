@@ -1,0 +1,39 @@
+### Microsoft Foundry DeepSeek Service API (Students)
+# Set HKU_API_KEY in your environment or in the VS Code workspace.
+# This file never contains the key.
+
+### Chat Completions
+POST https://api.hku.hk/foundry/student/models/chat/completions
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "model": "{{$dotenv HKU_MODEL_CHAT_COMPLETIONS}}",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant."
+    },
+    {
+      "role": "user",
+      "content": "How many languages are in the world?"
+    }
+  ],
+  "temperature": 0,
+  "top_p": 1,
+  "max_tokens": 2048
+}
+
+
+### Responses
+POST https://api.hku.hk/foundry/student/openai/v1/responses
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "model": "{{$dotenv HKU_MODEL_RESPONSES}}",
+  "input": "This is a test"
+}
+

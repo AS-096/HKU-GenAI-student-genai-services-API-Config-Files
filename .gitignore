@@ -1,0 +1,11 @@
+# Local secrets and environment files
+.env
+*.env
+!*.env.example
+direct-clients/.env
+
+# Frontend build & dependencies
+node_modules/
+web/node_modules/
+web/dist/
+web/public/downloads/

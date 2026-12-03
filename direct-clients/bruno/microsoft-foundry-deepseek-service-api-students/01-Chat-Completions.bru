@@ -1,0 +1,31 @@
+meta {
+  name: Chat Completions
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/models/chat/completions
+}
+
+headers {
+  api-key: {{apiKey}}
+  Accept: application/json
+}
+
+body:json {
+  "model": "{{model_chat_completions}}",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant."
+      },
+      {
+        "role": "user",
+        "content": "How many languages are in the world?"
+      }
+    ],
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 2048
+}

@@ -1,0 +1,2806 @@
+{
+  "generatedAt": "2026-12-03T10:25:46.102Z",
+  "services": [
+    {
+      "id": "aws-bedrock-qwen-service-api-for-students",
+      "title": "AWS Bedrock Qwen Service API (for Students)",
+      "version": "1.0",
+      "baseUrl": "https://api.hku.hk/bedrock/student",
+      "sourceFile": "OpenAPI3-reference/AWS Bedrock Qwen Service API (for Students).json",
+      "endpoints": [
+        {
+          "id": "aws-bedrock-qwen-service-api-for-students--post--model-deployment-id-converse",
+          "summary": "Converse",
+          "description": "Converse",
+          "method": "POST",
+          "path": "/model/{deployment-id}/converse",
+          "modelPlacement": "path",
+          "pathParams": [
+            {
+              "name": "deployment-id",
+              "required": true,
+              "description": "Acceptable values: qwen3-32b, qwen3-235b-a22b-2507, qwen3-next-80b-a3b, qwen3-coder-30b-a3b, qwen3-coder-480b-a35b, qwen3-coder-next, qwen3-vl-235b-a22b",
+              "enum": [
+                "qwen3-32b",
+                "qwen3-235b-a22b-2507",
+                "qwen3-next-80b-a3b",
+                "qwen3-coder-30b-a3b",
+                "qwen3-coder-480b-a35b",
+                "qwen3-coder-next",
+                "qwen3-vl-235b-a22b"
+              ],
+              "defaultValue": "qwen3-32b"
+            }
+          ],
+          "queryParams": [],
+          "models": [
+            {
+              "id": "qwen3-32b",
+              "maxInputTokens": 128000,
+              "maxOutputTokens": 32768,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-235b-a22b-2507",
+              "maxInputTokens": 128000,
+              "maxOutputTokens": 32768,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-next-80b-a3b",
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 62000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-coder-30b-a3b",
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 62000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-coder-480b-a35b",
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 62000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-coder-next",
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 62000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-vl-235b-a22b",
+              "maxInputTokens": 128000,
+              "maxOutputTokens": 32768,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            }
+          ],
+          "requestExample": {
+            "messages": [
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "text": "Hello"
+                  }
+                ]
+              }
+            ]
+          },
+          "responseExample": {
+            "metrics": {
+              "latencyMs": 1018
+            },
+            "output": {
+              "message": {
+                "content": [
+                  {
+                    "text": "Hello!  How can I help you today?"
+                  }
+                ],
+                "role": "assistant"
+              }
+            },
+            "stopReason": "end_turn",
+            "usage": {
+              "cacheReadInputTokenCount": 0,
+              "cacheReadInputTokens": 0,
+              "cacheWriteInputTokenCount": 0,
+              "cacheWriteInputTokens": 0,
+              "inputTokens": 8,
+              "outputTokens": 16,
+              "serverToolUsage": {},
+              "totalTokens": 24
+            }
+          },
+          "schemaFields": [
+            {
+              "name": "anthropic_version",
+              "type": "string",
+              "required": false,
+              "description": "The Anthropic API version to use for the request. For Amazon Bedrock, this must be set to the supported Bedrock Anthropic version.",
+              "enum": [
+                "bedrock-2023-05-31"
+              ]
+            },
+            {
+              "name": "max_tokens",
+              "type": "integer",
+              "required": false,
+              "description": "The maximum number of tokens the model is allowed to generate in the response.",
+              "enum": null
+            },
+            {
+              "name": "temperature",
+              "type": "number",
+              "required": false,
+              "description": "Controls the randomness of the model's output. Lower values produce more deterministic responses, while higher values produce more varied responses.",
+              "enum": null
+            },
+            {
+              "name": "top_p",
+              "type": "number",
+              "required": false,
+              "description": "Controls nucleus sampling by limiting token selection to the smallest set of tokens whose cumulative probability is at least this value.",
+              "enum": null
+            },
+            {
+              "name": "top_k",
+              "type": "integer",
+              "required": false,
+              "description": "Limits token sampling to the top K most likely tokens. A lower value makes output more focused; a higher value allows more variety.",
+              "enum": null
+            },
+            {
+              "name": "messages",
+              "type": "array",
+              "required": true,
+              "description": "A list of conversation messages to send to the model. Messages should be ordered chronologically.",
+              "enum": null
+            }
+          ]
+        },
+        {
+          "id": "aws-bedrock-qwen-service-api-for-students--post--model-deployment-id-converse-stream",
+          "summary": "Converse Stream",
+          "description": "Converse Stream",
+          "method": "POST",
+          "path": "/model/{deployment-id}/converse-stream",
+          "modelPlacement": "path",
+          "pathParams": [
+            {
+              "name": "deployment-id",
+              "required": true,
+              "description": "Acceptable values: qwen3-32b, qwen3-235b-a22b-2507, qwen3-next-80b-a3b, qwen3-coder-30b-a3b, qwen3-coder-480b-a35b, qwen3-coder-next, qwen3-vl-235b-a22b",
+              "enum": [
+                "qwen3-32b",
+                "qwen3-235b-a22b-2507",
+                "qwen3-next-80b-a3b",
+                "qwen3-coder-30b-a3b",
+                "qwen3-coder-480b-a35b",
+                "qwen3-coder-next",
+                "qwen3-vl-235b-a22b"
+              ],
+              "defaultValue": "qwen3-32b"
+            }
+          ],
+          "queryParams": [],
+          "models": [
+            {
+              "id": "qwen3-32b",
+              "maxInputTokens": 128000,
+              "maxOutputTokens": 32768,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-235b-a22b-2507",
+              "maxInputTokens": 128000,
+              "maxOutputTokens": 32768,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-next-80b-a3b",
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 62000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-coder-30b-a3b",
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 62000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-coder-480b-a35b",
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 62000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-coder-next",
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 62000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-vl-235b-a22b",
+              "maxInputTokens": 128000,
+              "maxOutputTokens": 32768,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            }
+          ],
+          "requestExample": {
+            "messages": [
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "text": "Hello"
+                  }
+                ]
+              }
+            ]
+          },
+          "responseExample": null,
+          "schemaFields": [
+            {
+              "name": "anthropic_version",
+              "type": "string",
+              "required": false,
+              "description": "The Anthropic API version to use for the request. For Amazon Bedrock, this must be set to the supported Bedrock Anthropic version.",
+              "enum": [
+                "bedrock-2023-05-31"
+              ]
+            },
+            {
+              "name": "max_tokens",
+              "type": "integer",
+              "required": false,
+              "description": "The maximum number of tokens the model is allowed to generate in the response.",
+              "enum": null
+            },
+            {
+              "name": "temperature",
+              "type": "number",
+              "required": false,
+              "description": "Controls the randomness of the model's output. Lower values produce more deterministic responses, while higher values produce more varied responses.",
+              "enum": null
+            },
+            {
+              "name": "top_p",
+              "type": "number",
+              "required": false,
+              "description": "Controls nucleus sampling by limiting token selection to the smallest set of tokens whose cumulative probability is at least this value.",
+              "enum": null
+            },
+            {
+              "name": "top_k",
+              "type": "integer",
+              "required": false,
+              "description": "Limits token sampling to the top K most likely tokens. A lower value makes output more focused; a higher value allows more variety.",
+              "enum": null
+            },
+            {
+              "name": "messages",
+              "type": "array",
+              "required": true,
+              "description": "A list of conversation messages to send to the model. Messages should be ordered chronologically.",
+              "enum": null
+            }
+          ]
+        },
+        {
+          "id": "aws-bedrock-qwen-service-api-for-students--post--model-deployment-id-chat-completions",
+          "summary": "Chat Completions",
+          "description": "Chat Completions",
+          "method": "POST",
+          "path": "/model/{deployment-id}/chat/completions",
+          "modelPlacement": "path",
+          "pathParams": [
+            {
+              "name": "deployment-id",
+              "required": true,
+              "description": "Acceptable values: qwen3-32b, qwen3-235b-a22b-2507, qwen3-next-80b-a3b, qwen3-coder-30b-a3b, qwen3-coder-480b-a35b, qwen3-coder-next, qwen3-vl-235b-a22b",
+              "enum": [
+                "qwen3-32b",
+                "qwen3-235b-a22b-2507",
+                "qwen3-next-80b-a3b",
+                "qwen3-coder-30b-a3b",
+                "qwen3-coder-480b-a35b",
+                "qwen3-coder-next",
+                "qwen3-vl-235b-a22b"
+              ],
+              "defaultValue": "qwen3-32b"
+            }
+          ],
+          "queryParams": [],
+          "models": [
+            {
+              "id": "qwen3-32b",
+              "maxInputTokens": 128000,
+              "maxOutputTokens": 32768,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-235b-a22b-2507",
+              "maxInputTokens": 128000,
+              "maxOutputTokens": 32768,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-next-80b-a3b",
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 62000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-coder-30b-a3b",
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 62000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-coder-480b-a35b",
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 62000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-coder-next",
+              "maxInputTokens": 200000,
+              "maxOutputTokens": 62000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "qwen3-vl-235b-a22b",
+              "maxInputTokens": 128000,
+              "maxOutputTokens": 32768,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            }
+          ],
+          "requestExample": {
+            "messages": [
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "text": "Hello"
+                  }
+                ]
+              }
+            ]
+          },
+          "responseExample": null,
+          "schemaFields": [
+            {
+              "name": "messages",
+              "type": "array",
+              "required": false,
+              "description": "",
+              "enum": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "azure-openai-service-api-students",
+      "title": "Azure OpenAI Service API (Students)",
+      "version": "1.0",
+      "baseUrl": "https://api.hku.hk/openai/student",
+      "sourceFile": "OpenAPI3-reference/Azure OpenAI Service API (Students).json",
+      "endpoints": [
+        {
+          "id": "azure-openai-service-api-students--post--deployments-deployment-id-embeddings",
+          "summary": "Embeddings",
+          "description": "Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.",
+          "method": "POST",
+          "path": "/deployments/{deployment-id}/embeddings",
+          "modelPlacement": "path",
+          "pathParams": [
+            {
+              "name": "deployment-id",
+              "required": true,
+              "description": "Acceptable values: text-embedding-ada-002, text-embedding-3-small, text-embedding-3-large",
+              "enum": [
+                "text-embedding-ada-002",
+                "text-embedding-3-small",
+                "text-embedding-3-large"
+              ],
+              "defaultValue": "text-embedding-3-small"
+            }
+          ],
+          "queryParams": [
+            {
+              "name": "api-version",
+              "required": true,
+              "description": "Possible value: 2025-04-01-preview",
+              "enum": [
+                "2025-04-01-preview"
+              ],
+              "defaultValue": "2025-04-01-preview"
+            }
+          ],
+          "models": [
+            {
+              "id": "text-embedding-ada-002",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "20 per 5 minutes",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "text-embedding-3-small",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "20 per 5 minutes",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "text-embedding-3-large",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "20 per 5 minutes",
+              "quota": "",
+              "inCopilotConfig": false
+            }
+          ],
+          "requestExample": {
+            "input": "The food was delicious and the waiter..."
+          },
+          "responseExample": {
+            "object": "string",
+            "model": "string",
+            "data": [
+              {
+                "index": 0,
+                "object": "string",
+                "embedding": [
+                  0
+                ]
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 0,
+              "total_tokens": 0
+            }
+          },
+          "schemaFields": [
+            {
+              "name": "input",
+              "type": "oneOf",
+              "required": true,
+              "description": "Input text to get embeddings for, encoded as a string. To get embeddings for multiple inputs in a single request, pass an array of strings. Each input must not exceed 2048 tokens in length.\nUnless you are embedding code, we suggest replacing newlines (\\n) in your input with a single space, as we have observed inferior results when newlines are present.",
+              "enum": null
+            },
+            {
+              "name": "user",
+              "type": "string",
+              "required": false,
+              "description": "A unique identifier representing your end-user, which can help monitoring and detecting abuse.",
+              "enum": null
+            },
+            {
+              "name": "input_type",
+              "type": "string",
+              "required": false,
+              "description": "input type of embedding search to use",
+              "enum": null
+            },
+            {
+              "name": "model",
+              "type": "string",
+              "required": false,
+              "description": "ID of the model to use. You can use the Models_List operation to see all of your available models, or see our Models_Get overview for descriptions of them.",
+              "enum": null
+            }
+          ]
+        },
+        {
+          "id": "azure-openai-service-api-students--post--deployments-deployment-id-chat-completions",
+          "summary": "Chat completions",
+          "description": "Creates a completion for the chat message",
+          "method": "POST",
+          "path": "/deployments/{deployment-id}/chat/completions",
+          "modelPlacement": "path",
+          "pathParams": [
+            {
+              "name": "deployment-id",
+              "required": true,
+              "description": "Acceptable values: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, o4-mini, gpt-5-nano, gpt-5-mini, gpt-5-chat, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra",
+              "enum": [
+                "gpt-4.1-nano",
+                "gpt-4.1-mini",
+                "gpt-4.1",
+                "gpt-5-nano",
+                "gpt-5-mini",
+                "gpt-5.1",
+                "gpt-5.4",
+                "gpt-5.5",
+                "gpt-6-luna",
+                "gpt-6.1-terra",
+                "gpt-6.2-sol",
+                "gpt-6.2-astra"
+              ],
+              "defaultValue": "gpt-6-luna"
+            }
+          ],
+          "queryParams": [
+            {
+              "name": "api-version",
+              "required": true,
+              "description": "Possible value: 2025-04-01-preview",
+              "enum": [
+                "2025-04-01-preview"
+              ],
+              "defaultValue": "2025-04-01-preview"
+            }
+          ],
+          "models": [
+            {
+              "id": "gpt-4.1-nano",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 32768,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-4.1-mini",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 32768,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-4.1",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 32768,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5-nano",
+              "maxInputTokens": 272000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5-mini",
+              "maxInputTokens": 272000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5.1",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5.4",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5.5",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6-luna",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6.1-terra",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6.2-sol",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6.2-astra",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "o4-mini",
+              "maxInputTokens": 100000,
+              "maxOutputTokens": 100000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            }
+          ],
+          "requestExample": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Hello!"
+              }
+            ]
+          },
+          "responseExample": {
+            "id": "chatcmpl-123",
+            "object": "chat.completion",
+            "created": 1677652288,
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "\n\nHello there, how may I assist you today?"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 9,
+              "completion_tokens": 12,
+              "total_tokens": 21
+            }
+          },
+          "schemaFields": [
+            {
+              "name": "messages",
+              "type": "array",
+              "required": true,
+              "description": "The messages to generate chat completions for, in the chat format.",
+              "enum": null
+            },
+            {
+              "name": "temperature",
+              "type": "number",
+              "required": false,
+              "description": "What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.\nWe generally recommend altering this or `top_p` but not both.",
+              "enum": null
+            },
+            {
+              "name": "top_p",
+              "type": "number",
+              "required": false,
+              "description": "An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.\nWe generally recommend altering this or `temperature` but not both.",
+              "enum": null
+            },
+            {
+              "name": "n",
+              "type": "integer",
+              "required": false,
+              "description": "How many chat completion choices to generate for each input message.",
+              "enum": null
+            },
+            {
+              "name": "stream",
+              "type": "boolean",
+              "required": false,
+              "description": "If set, partial message deltas will be sent, like in ChatGPT. Tokens will be sent as data-only server-sent events as they become available, with the stream terminated by a `data: [DONE]` message.",
+              "enum": null
+            },
+            {
+              "name": "stop",
+              "type": "oneOf",
+              "required": false,
+              "description": "Up to 4 sequences where the API will stop generating further tokens.",
+              "enum": null
+            },
+            {
+              "name": "max_tokens",
+              "type": "integer",
+              "required": false,
+              "description": "The maximum number of tokens allowed for the generated answer. By default, the number of tokens the model can return will be (4096 - prompt tokens).",
+              "enum": null
+            },
+            {
+              "name": "presence_penalty",
+              "type": "number",
+              "required": false,
+              "description": "Number between -2.0 and 2.0. Positive values penalize new tokens based on whether they appear in the text so far, increasing the model's likelihood to talk about new topics.",
+              "enum": null
+            },
+            {
+              "name": "frequency_penalty",
+              "type": "number",
+              "required": false,
+              "description": "Number between -2.0 and 2.0. Positive values penalize new tokens based on their existing frequency in the text so far, decreasing the model's likelihood to repeat the same line verbatim.",
+              "enum": null
+            },
+            {
+              "name": "logit_bias",
+              "type": "object",
+              "required": false,
+              "description": "Modify the likelihood of specified tokens appearing in the completion. Accepts a json object that maps tokens (specified by their token ID in the tokenizer) to an associated bias value from -100 to 100. Mathematically, the bias is added to the logits generated by the model prior to sampling. The exact effect will vary per model, but values between -1 and 1 should decrease or increase likelihood of selection; values like -100 or 100 should result in a ban or exclusive selection of the relevant token.",
+              "enum": null
+            },
+            {
+              "name": "user",
+              "type": "string",
+              "required": false,
+              "description": "A unique identifier representing your end-user, which can help Azure OpenAI to monitor and detect abuse.",
+              "enum": null
+            }
+          ]
+        },
+        {
+          "id": "azure-openai-service-api-students--post--deployment-id-images-generations",
+          "summary": "Image Generations",
+          "description": "Request an image with caption, for generation of image.",
+          "method": "POST",
+          "path": "/{deployment-id}/images/generations",
+          "modelPlacement": "path",
+          "pathParams": [
+            {
+              "name": "deployment-id",
+              "required": true,
+              "description": "Acceptable values: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst",
+              "enum": [
+                "gpt-image-1.5",
+                "gpt-image-2",
+                "gpt-image-2.5-flare",
+                "gpt-image-2.5-sunburst"
+              ],
+              "defaultValue": "gpt-image-2.5-flare"
+            }
+          ],
+          "queryParams": [
+            {
+              "name": "api-version",
+              "required": true,
+              "description": "Possible value: 2025-04-01-preview",
+              "enum": [
+                "2025-04-01-preview"
+              ],
+              "defaultValue": "2025-04-01-preview"
+            }
+          ],
+          "models": [
+            {
+              "id": "gpt-image-1.5",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "2 per minute",
+              "quota": "70/week",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gpt-image-2",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "2 per minute",
+              "quota": "70/week",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gpt-image-2.5-flare",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "2 per minute",
+              "quota": "70/week",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gpt-image-2.5-sunburst",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "2 per minute",
+              "quota": "70/week",
+              "inCopilotConfig": false
+            }
+          ],
+          "requestExample": {
+            "prompt": "A multi-colored umbrella on the beach, disposable camera",
+            "size": "1024x1024",
+            "quality": "high"
+          },
+          "responseExample": {
+            "created": 1772789986,
+            "background": "opaque",
+            "data": [
+              {
+                "b64_json": "base64"
+              }
+            ],
+            "output_format": "png",
+            "quality": "high",
+            "size": "1024x1024",
+            "usage": {
+              "input_tokens": 16,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 16
+              },
+              "output_tokens": 4500,
+              "output_tokens_details": {
+                "image_tokens": 4160,
+                "text_tokens": 340
+              },
+              "total_tokens": 4516
+            }
+          },
+          "schemaFields": [
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": false,
+              "description": "Prompt - Prompt that has been created from image generations",
+              "enum": null
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "required": false,
+              "description": "Size - Image size to be generated: 1024x1024, 1024x1536, or 1536x1024",
+              "enum": null
+            },
+            {
+              "name": "quality",
+              "type": "string",
+              "required": false,
+              "description": "Acceptable values: low, medium, high",
+              "enum": null
+            }
+          ]
+        },
+        {
+          "id": "azure-openai-service-api-students--post--v1-responses",
+          "summary": "Responses",
+          "description": "Creates a response for the chat message",
+          "method": "POST",
+          "path": "/v1/responses",
+          "modelPlacement": "body",
+          "pathParams": [],
+          "queryParams": [],
+          "models": [
+            {
+              "id": "gpt-4.1-nano",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 32768,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-4.1-mini",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 32768,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-4.1",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 32768,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "o4-mini",
+              "maxInputTokens": 100000,
+              "maxOutputTokens": 100000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5-nano",
+              "maxInputTokens": 272000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5-mini",
+              "maxInputTokens": 272000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5.1",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5.4",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5.5",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6-luna",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6.1-terra",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6.2-sol",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6.2-astra",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5.3-codex",
+              "maxInputTokens": 272000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            }
+          ],
+          "requestExample": {
+            "model": "gpt-4.1-nano",
+            "input": "This is a test"
+          },
+          "responseExample": {
+            "id": "chatcmpl-123",
+            "object": "chat.completion",
+            "created": 1677652288,
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "\n\nHello there, how may I assist you today?"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 9,
+              "completion_tokens": 12,
+              "total_tokens": 21
+            }
+          },
+          "schemaFields": [
+            {
+              "name": "model",
+              "type": "string",
+              "required": true,
+              "description": "Acceptable values: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.3-codex, gpt-5.4",
+              "enum": null
+            },
+            {
+              "name": "input",
+              "type": "string",
+              "required": true,
+              "description": "Message",
+              "enum": null
+            }
+          ]
+        },
+        {
+          "id": "azure-openai-service-api-students--post--deployment-id-images-edits",
+          "summary": "Image Edits",
+          "description": "Image Edits",
+          "method": "POST",
+          "path": "/{deployment-id}/images/edits",
+          "modelPlacement": "path",
+          "pathParams": [
+            {
+              "name": "deployment-id",
+              "required": true,
+              "description": "Acceptable values: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst",
+              "enum": [
+                "gpt-image-1.5",
+                "gpt-image-2",
+                "gpt-image-2.5-flare",
+                "gpt-image-2.5-sunburst"
+              ],
+              "defaultValue": "gpt-image-2.5-flare"
+            }
+          ],
+          "queryParams": [
+            {
+              "name": "api-version",
+              "required": true,
+              "description": "2025-04-01-preview",
+              "enum": [
+                "2025-04-01-preview"
+              ],
+              "defaultValue": "2025-04-01-preview"
+            }
+          ],
+          "models": [
+            {
+              "id": "gpt-image-1.5",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "2 per minute",
+              "quota": "70/week",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gpt-image-2",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "2 per minute",
+              "quota": "70/week",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gpt-image-2.5-flare",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "2 per minute",
+              "quota": "70/week",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gpt-image-2.5-sunburst",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "2 per minute",
+              "quota": "70/week",
+              "inCopilotConfig": false
+            }
+          ],
+          "requestExample": {
+            "image": {
+              "data": "<base64-image-data>",
+              "contentType": "image/png",
+              "fileName": "input.png"
+            },
+            "prompt": "Remove the object in the center",
+            "size": "1024x1024",
+            "quality": "high",
+            "n": 1,
+            "output_format": "png",
+            "output_compression": 100
+          },
+          "responseExample": null,
+          "schemaFields": [
+            {
+              "name": "image",
+              "type": "object",
+              "required": true,
+              "description": "The source image to edit, encoded as base64.",
+              "enum": null
+            },
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": true,
+              "description": "Instruction describing how the image should be edited.",
+              "enum": null
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "required": false,
+              "description": "Output image dimensions, for example 1024x1024.",
+              "enum": null
+            },
+            {
+              "name": "quality",
+              "type": "string",
+              "required": false,
+              "description": "Requested image quality.",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "auto"
+              ]
+            },
+            {
+              "name": "n",
+              "type": "integer",
+              "required": false,
+              "description": "Number of images to generate.",
+              "enum": null
+            },
+            {
+              "name": "output_format",
+              "type": "string",
+              "required": false,
+              "description": "Format of the generated image.",
+              "enum": [
+                "png",
+                "jpeg",
+                "webp"
+              ]
+            },
+            {
+              "name": "output_compression",
+              "type": "integer",
+              "required": false,
+              "description": "Compression level for the output image. Higher values generally produce smaller files.",
+              "enum": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gemini-enterprise-agent-platform-glm-service-api-students",
+      "title": "Gemini Enterprise Agent Platform GLM Service API (Students)",
+      "version": "1.0",
+      "baseUrl": "https://api.hku.hk/vertexai/student",
+      "sourceFile": "OpenAPI3-reference/Gemini Enterprise Agent Platform GLM Service API (Students).json",
+      "endpoints": [
+        {
+          "id": "gemini-enterprise-agent-platform-glm-service-api-students--post--chat-completions",
+          "summary": "Chat Completions",
+          "description": "Creates a completion for the chat message / image generation",
+          "method": "POST",
+          "path": "/chat/completions",
+          "modelPlacement": "body",
+          "pathParams": [],
+          "queryParams": [],
+          "models": [
+            {
+              "id": "zai-org/glm-5.2-maas",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            }
+          ],
+          "requestExample": {
+            "model": "zai-org/glm-5.2-maas",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "Summer travel plan to Paris"
+              }
+            ]
+          },
+          "responseExample": {
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "matched_stop": 151645,
+                "message": {
+                  "content": "Actually, there seems to be an error in the data I received. New Delhi is currently experiencing much warmer weather than this (typically over 90°F in this season), and Boston at 75°F seems plausible for a spring/summer day, but New Delhi at 50°F is unusually cold.\n\nLet me verify this again by checking the current weather for both cities once more.\n<tool_call>\n{\"name\": \"get_current_weather\", \"arguments\": {\"location\": \"Boston, MA\", \"unit\": \"fahrenheit\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_current_weather\", \"arguments\": {\"location\": \"New Delhi, India\", \"unit\": \"fahrenheit\"}}\n</tool_call>",
+                  "reasoning_content": null,
+                  "role": "assistant",
+                  "tool_calls": null
+                }
+              }
+            ],
+            "created": 1772631952,
+            "id": "jzeoaeysJoLM1e8Pso_tsAU",
+            "metadata": {
+              "weight_version": "default"
+            },
+            "model": "qwen/qwen3-next-80b-a3b-instruct-maas",
+            "object": "chat.completion",
+            "usage": {
+              "completion_tokens": 140,
+              "extra_properties": {
+                "google": {
+                  "traffic_type": "ON_DEMAND"
+                }
+              },
+              "prompt_tokens": 153,
+              "prompt_tokens_details": null,
+              "reasoning_tokens": 0,
+              "total_tokens": 293
+            }
+          },
+          "schemaFields": [
+            {
+              "name": "model",
+              "type": "string",
+              "required": true,
+              "description": "Identifier of the model to use for generating the response, e.g. 'zai-org/glm-4.7-maas'.",
+              "enum": null
+            },
+            {
+              "name": "stream",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether to stream partial response chunks as they are generated (true) or return a single complete response (false).",
+              "enum": null
+            },
+            {
+              "name": "messages",
+              "type": "array",
+              "required": true,
+              "description": "Ordered list of messages that make up the conversation so far, including user and assistant turns.",
+              "enum": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gemini-service-api-students",
+      "title": "Gemini Service API (Students)",
+      "version": "1.0",
+      "baseUrl": "https://api.hku.hk/gemini/student",
+      "sourceFile": "OpenAPI3-reference/Gemini Service API (Students).json",
+      "endpoints": [
+        {
+          "id": "gemini-service-api-students--post--chat-completions",
+          "summary": "Chat Completions",
+          "description": "",
+          "method": "POST",
+          "path": "/chat/completions",
+          "modelPlacement": "body",
+          "pathParams": [],
+          "queryParams": [],
+          "models": [
+            {
+              "id": "gemini-2.5-flash",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-3-flash-preview",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-3.1-pro-preview",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-3.5-flash",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-4-carbon",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-4-hydrogen",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            }
+          ],
+          "requestExample": {
+            "model": "gemini-4-hydrogen",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Hello!"
+              }
+            ]
+          },
+          "responseExample": null,
+          "schemaFields": [
+            {
+              "name": "model",
+              "type": "string",
+              "required": true,
+              "description": "The identifier of the model that should generate the response.",
+              "enum": null
+            },
+            {
+              "name": "messages",
+              "type": "array",
+              "required": true,
+              "description": "The conversation so far, as an ordered list of messages.",
+              "enum": null
+            }
+          ]
+        },
+        {
+          "id": "gemini-service-api-students--post--deployment-id-streamGenerateContent",
+          "summary": "Stream Generate Content",
+          "description": "Creates a completion for the chat message / image generation",
+          "method": "POST",
+          "path": "/{deployment-id}:streamGenerateContent",
+          "modelPlacement": "path",
+          "pathParams": [
+            {
+              "name": "deployment-id",
+              "required": true,
+              "description": "Acceptable values: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image",
+              "enum": [
+                "gemini-2.5-flash",
+                "gemini-3-flash-preview",
+                "gemini-3.1-pro-preview",
+                "gemini-3.5-flash",
+                "gemini-2.5-flash-image",
+                "gemini-3.1-flash-image",
+                "gemini-3-pro-image"
+              ],
+              "defaultValue": "gemini-2.5-flash"
+            }
+          ],
+          "queryParams": [],
+          "models": [
+            {
+              "id": "gemini-2.5-flash",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-3-flash-preview",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-3.1-pro-preview",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-3.5-flash",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-2.5-flash-image",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "70/week",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-3.1-flash-image",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "35/week",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-3-pro-image",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "15/week",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-4-carbon",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-4-hydrogen",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-nano-banana-2.1",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "35/week",
+              "inCopilotConfig": false
+            }
+          ],
+          "requestExample": {
+            "system_instruction": {
+              "parts": [
+                {
+                  "text": "You are a helpful assistant."
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "Explain quantum computing."
+                  }
+                ]
+              }
+            ],
+            "generationConfig": {
+              "stopSequences": [
+                "End"
+              ],
+              "temperature": 0.7,
+              "topP": 0.8,
+              "topK": 10,
+              "thinkingConfig": {
+                "thinkingBudget": 1024
+              }
+            }
+          },
+          "responseExample": [
+            {
+              "candidates": [
+                {
+                  "content": {
+                    "role": "model",
+                    "parts": [
+                      {
+                        "text": "Hello"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "usageMetadata": {
+                "trafficType": "ON_DEMAND"
+              },
+              "modelVersion": "gemini-2.5-flash",
+              "createTime": "2025-11-12T03:25:57.0000000+00:00",
+              "responseId": "Rf4TaeeDDsifrfcP_aXbsA4"
+            },
+            {
+              "candidates": [
+                {
+                  "content": {
+                    "role": "model",
+                    "parts": [
+                      {
+                        "text": "! How can I help you today?"
+                      }
+                    ]
+                  },
+                  "finishReason": "STOP"
+                }
+              ],
+              "usageMetadata": {
+                "promptTokenCount": 12,
+                "candidatesTokenCount": 9,
+                "totalTokenCount": 21,
+                "trafficType": "ON_DEMAND",
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 12
+                  }
+                ],
+                "candidatesTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 9
+                  }
+                ]
+              },
+              "modelVersion": "gemini-2.5-flash",
+              "createTime": "2025-11-12T03:25:57.0000000+00:00",
+              "responseId": "Rf4TaeeDDsifrfcP_aXbsA4"
+            }
+          ],
+          "schemaFields": [
+            {
+              "name": "system_instruction",
+              "type": "object",
+              "required": false,
+              "description": "System-level instructions that guide the Gemini model’s behavior, tone, and constraints for the entire session.",
+              "enum": null
+            },
+            {
+              "name": "contents",
+              "type": "array",
+              "required": false,
+              "description": "A sequence of conversational messages exchanged between the user and Gemini. Each message contains a role and one or more content parts.",
+              "enum": null
+            },
+            {
+              "name": "generationConfig",
+              "type": "object",
+              "required": false,
+              "description": "Configuration settings that control how Gemini generates its responses, including randomness, sampling methods, and reasoning parameters.",
+              "enum": null
+            }
+          ]
+        },
+        {
+          "id": "gemini-service-api-students--post--deployment-id-generateContent",
+          "summary": "Generate Content",
+          "description": "Creates a completion for the chat message / image generation",
+          "method": "POST",
+          "path": "/{deployment-id}:generateContent",
+          "modelPlacement": "path",
+          "pathParams": [
+            {
+              "name": "deployment-id",
+              "required": true,
+              "description": "Acceptable values: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image",
+              "enum": [
+                "gemini-2.5-flash",
+                "gemini-3-flash-preview",
+                "gemini-3.1-pro-preview",
+                "gemini-3.5-flash",
+                "gemini-2.5-flash-image",
+                "gemini-3.1-flash-image",
+                "gemini-3-pro-image"
+              ],
+              "defaultValue": "gemini-2.5-flash"
+            }
+          ],
+          "queryParams": [],
+          "models": [
+            {
+              "id": "gemini-2.5-flash",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-3-flash-preview",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-3.1-pro-preview",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-3.5-flash",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-2.5-flash-image",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "70/week",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-3.1-flash-image",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "35/week",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-3-pro-image",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "15/week",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-4-carbon",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-4-hydrogen",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-nano-banana-2.1",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "35/week",
+              "inCopilotConfig": false
+            }
+          ],
+          "requestExample": {
+            "system_instruction": {
+              "parts": [
+                {
+                  "text": "You are a helpful assistant."
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "Explain quantum computing."
+                  }
+                ]
+              }
+            ],
+            "generationConfig": {
+              "stopSequences": [
+                "End"
+              ],
+              "temperature": 0.7,
+              "topP": 0.8,
+              "topK": 10,
+              "thinkingConfig": {
+                "thinkingBudget": 1024
+              }
+            }
+          },
+          "responseExample": {
+            "candidates": [
+              {
+                "content": {
+                  "role": "model",
+                  "parts": [
+                    {
+                      "text": "Quantum computing is a new type of computing that harnesses the principles of quantum mechanics to solve certain complex problems that are intractable for classical computers.\n\nTo understand it, let's break down the core concepts and how it differs from traditional computing:\n\n---\n\n### Classical Computing vs. Quantum Computing\n\n**1. Classical Computers (What you use every day):**\n*   **Bits:** The fundamental unit of information is a **bit**, which can be in one of two states: **0 or 1**. Think of a light switch that is either ON or OFF.\n*   **Processing:** They perform calculations by manipulating these 0s and 1s sequentially.\n\n**2. Quantum Computers:**\n*   **Qubits:** The fundamental unit is a **quantum bit, or qubit**. Unlike a classical bit, a qubit can exist in a state of **0, 1, or both 0 and 1 simultaneously**. This \"both at once\" state is called **superposition**.\n*   **Processing:** They leverage several bizarre quantum phenomena to perform calculations in fundamentally different ways.\n\n---\n\n### Key Quantum Phenomena that Power Qubits:\n\n1.  **Superposition:**\n    *   **Concept:** A qubit can exist in a combination of multiple states at the same time. Imagine a spinning coin: while it's spinning, it's neither heads nor tails, but a probabilistic combination of both. Only when it lands (measured) does it resolve into one definite state.\n    *   **Impact:** This allows a quantum computer to represent and process multiple pieces of information simultaneously. With just a few qubits, you can represent an exponentially larger number of possibilities than classical bits. For example, 2 qubits can be in 4 superposed states, 3 qubits in 8, and so on ($2^n$ states for $n$ qubits).\n\n2.  **Entanglement:**\n    *   **Concept:** Two or more qubits can become \"entangled,\" meaning their fates are linked, no matter how far apart they are. If you measure the state of one entangled qubit, you instantly know the state of the other(s). Einstein famously called this \"spooky action at a distance.\"\n    *   **Impact:** Entanglement allows qubits to work together in ways that amplify their computational power, enabling complex correlations and computations that are impossible with independent qubits. It's crucial for performing many quantum algorithms.\n\n3.  **Quantum Interference:**\n    *   **Concept:** Similar to how waves can interfere (amplify or cancel each other out), quantum computations are designed to allow the \"correct\" answers to interfere constructively (amplify) and the \"incorrect\" answers to interfere destructively (cancel out).\n    *   **Impact:** This is how quantum algorithms find the right solution among the vast number of possibilities explored by superposition and entanglement. They effectively \"steer\" the probabilities towards the desired outcome.\n\n---\n\n### How Quantum Computers \"Compute\":\n\nInstead of just processing one path of logic at a time, a quantum computer can:\n\n1.  **Set up qubits in superposition:** Representing all possible solutions to a problem simultaneously.\n2.  **Entangle them:** Creating complex relationships between these possibilities.\n3.  **Apply quantum gates:** These are like logical operations (AND, OR, NOT) for classical computers, but they manipulate the superpositions and entanglements in specific ways to perform calculations.\n4.  **Measure the results:** When the computation is complete, the qubits \"collapse\" from their superposition into definite 0s or 1s, revealing the most probable (and hopefully correct) answer.\n\n---\n\n### Why is it Powerful?\n\nQuantum computers aren't just faster classical computers; they approach problems in a fundamentally different way. This allows them to tackle specific types of problems that are practically impossible for even the most powerful supercomputers, such as:\n\n*   **Factoring large numbers:** (Shor's algorithm) This has implications for breaking much of today's public-key cryptography.\n*   **Simulating molecules and materials:** Crucial for drug discovery, materials science, and designing new catalysts.\n*   **Optimization problems:** Finding the best solution among a vast number of possibilities (e.g., logistics, financial modeling, machine learning).\n*   **Database searching:** (Grover's algorithm) Can speed up unstructured database searches.\n\n---\n\n### Current Status and Challenges:\n\n*   **Early Stages:** Quantum computing is still in its infancy. We are in the \"NISQ\" (Noisy Intermediate-Scale Quantum) era, meaning current quantum computers have a limited number of qubits (tens to hundreds) and are prone to errors.\n*   **Decoherence:** Qubits are very fragile. They easily lose their quantum properties (superposition and entanglement) due to interaction with their environment (heat, electromagnetic fields). This is called decoherence.\n*   **Error Correction:** Correcting these errors is extremely difficult and requires many more physical qubits to encode one reliable \"logical\" qubit.\n*   **Scalability:** Building stable quantum computers with thousands or millions of interconnected qubits is a massive engineering challenge.\n*   **Specific Problems:** Quantum computers won't replace classical computers for everyday tasks like browsing the web or word processing. They are specialized tools for specific, incredibly hard problems.\n\n---\n\n**In essence:** Quantum computing offers a paradigm shift in how we process information, moving beyond the binary limitations of classical bits to explore a universe of possibilities simultaneously, potentially unlocking solutions to some of humanity's most complex challenges."
+                    }
+                  ]
+                },
+                "finishReason": "STOP",
+                "avgLogprobs": -0.367318230001335
+              }
+            ],
+            "usageMetadata": {
+              "promptTokenCount": 10,
+              "candidatesTokenCount": 1170,
+              "totalTokenCount": 2024,
+              "trafficType": "ON_DEMAND",
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 10
+                }
+              ],
+              "candidatesTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 1170
+                }
+              ],
+              "thoughtsTokenCount": 844
+            },
+            "modelVersion": "gemini-2.5-flash",
+            "createTime": "2025-10-31T07:57:05.0000000+00:00",
+            "responseId": "0WsEadDwFemR4dkP58exmQI"
+          },
+          "schemaFields": [
+            {
+              "name": "system_instruction",
+              "type": "object",
+              "required": false,
+              "description": "System-level instructions that guide the Gemini model’s behavior, tone, and constraints for the entire session.",
+              "enum": null
+            },
+            {
+              "name": "contents",
+              "type": "array",
+              "required": false,
+              "description": "A sequence of conversational messages exchanged between the user and Gemini. Each message contains a role and one or more content parts.",
+              "enum": null
+            },
+            {
+              "name": "generationConfig",
+              "type": "object",
+              "required": false,
+              "description": "Configuration settings that control how Gemini generates its responses, including randomness, sampling methods, and reasoning parameters.",
+              "enum": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microsoft-foundry-deepseek-service-api-students",
+      "title": "Microsoft Foundry DeepSeek Service API (Students)",
+      "version": "1.0",
+      "baseUrl": "https://api.hku.hk/foundry/student",
+      "sourceFile": "OpenAPI3-reference/Microsoft Foundry DeepSeek Service API (Students).json",
+      "endpoints": [
+        {
+          "id": "microsoft-foundry-deepseek-service-api-students--post--models-chat-completions",
+          "summary": "Chat Completions",
+          "description": "Creates a completion for the chat message",
+          "method": "POST",
+          "path": "/models/chat/completions",
+          "modelPlacement": "body",
+          "pathParams": [],
+          "queryParams": [],
+          "models": [
+            {
+              "id": "DeepSeek-V3.2",
+              "maxInputTokens": 128000,
+              "maxOutputTokens": 65536,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "DeepSeek-V4-Flash",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "DeepSeek-V4-Pro",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "DeepSeek-V4.1-Flash-1017",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "Kimi-K3.1-Pro",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "high",
+                "max"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            }
+          ],
+          "requestExample": {
+            "model": "DeepSeek-V3.2",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are a helpful assistant."
+              },
+              {
+                "role": "user",
+                "content": "How many languages are in the world?"
+              }
+            ],
+            "temperature": 0,
+            "top_p": 1,
+            "max_tokens": 2048
+          },
+          "responseExample": {
+            "id": "0a1234b5de6789f01gh2i345j6789klm",
+            "object": "chat.completion",
+            "created": 1718726686,
+            "model": "DeepSeek-R1",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "\nOkay, the user is asking how many languages exist in the world. I need to provide a clear and accurate answer. Let's start by recalling the general consensus from linguistic sources... (Truncated for brevity)\n\nGenerally, estimates hover around 7,000 languages worldwide."
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 11,
+              "completion_tokens": 886,
+              "total_tokens": 897
+            }
+          },
+          "schemaFields": []
+        },
+        {
+          "id": "microsoft-foundry-deepseek-service-api-students--post--openai-v1-responses",
+          "summary": "Responses",
+          "description": "",
+          "method": "POST",
+          "path": "/openai/v1/responses",
+          "modelPlacement": "body",
+          "pathParams": [],
+          "queryParams": [],
+          "models": [
+            {
+              "id": "DeepSeek-V3.2",
+              "maxInputTokens": 128000,
+              "maxOutputTokens": 65536,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "DeepSeek-V4-Flash",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "DeepSeek-V4-Pro",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "DeepSeek-V4.1-Flash-1017",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": false,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "Kimi-K3.1-Pro",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "high",
+                "max"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            }
+          ],
+          "requestExample": {
+            "model": "DeepSeek-V4-Flash",
+            "input": "This is a test"
+          },
+          "responseExample": null,
+          "schemaFields": [
+            {
+              "name": "model",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "enum": null
+            },
+            {
+              "name": "input",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "enum": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "downloads": [
+    {
+      "name": "chatLanguageModels.json",
+      "category": "VS Code Copilot Config",
+      "path": "./downloads/vscode-copilot/chatLanguageModels.json",
+      "sizeBytes": 13870
+    },
+    {
+      "name": "AWS Bedrock Qwen Service API (for Students).json",
+      "category": "OpenAPI 3 Reference",
+      "path": "./downloads/OpenAPI3-reference/AWS Bedrock Qwen Service API (for Students).json",
+      "sizeBytes": 34066
+    },
+    {
+      "name": "Azure OpenAI Service API (Students).json",
+      "category": "OpenAPI 3 Reference",
+      "path": "./downloads/OpenAPI3-reference/Azure OpenAI Service API (Students).json",
+      "sizeBytes": 71350
+    },
+    {
+      "name": "Gemini Enterprise Agent Platform GLM Service API (Students).json",
+      "category": "OpenAPI 3 Reference",
+      "path": "./downloads/OpenAPI3-reference/Gemini Enterprise Agent Platform GLM Service API (Students).json",
+      "sizeBytes": 41246
+    },
+    {
+      "name": "Gemini Service API (Students).json",
+      "category": "OpenAPI 3 Reference",
+      "path": "./downloads/OpenAPI3-reference/Gemini Service API (Students).json",
+      "sizeBytes": 69907
+    },
+    {
+      "name": "Microsoft Foundry DeepSeek Service API (Students).json",
+      "category": "OpenAPI 3 Reference",
+      "path": "./downloads/OpenAPI3-reference/Microsoft Foundry DeepSeek Service API (Students).json",
+      "sizeBytes": 22436
+    },
+    {
+      "name": ".env.example",
+      "category": "VS Code REST Client",
+      "path": "./downloads/direct-clients/.env.example",
+      "sizeBytes": 1953
+    },
+    {
+      "name": "bruno/aws-bedrock-qwen-service-api-for-students/01-Converse.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/aws-bedrock-qwen-service-api-for-students/01-Converse.bru",
+      "sizeBytes": 368
+    },
+    {
+      "name": "bruno/aws-bedrock-qwen-service-api-for-students/02-Converse-Stream.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/aws-bedrock-qwen-service-api-for-students/02-Converse-Stream.bru",
+      "sizeBytes": 389
+    },
+    {
+      "name": "bruno/aws-bedrock-qwen-service-api-for-students/03-Chat-Completions.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/aws-bedrock-qwen-service-api-for-students/03-Chat-Completions.bru",
+      "sizeBytes": 392
+    },
+    {
+      "name": "bruno/aws-bedrock-qwen-service-api-for-students/environments/local.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/aws-bedrock-qwen-service-api-for-students/environments/local.bru",
+      "sizeBytes": 214
+    },
+    {
+      "name": "bruno/azure-openai-service-api-students/01-Embeddings.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/azure-openai-service-api-students/01-Embeddings.bru",
+      "sizeBytes": 280
+    },
+    {
+      "name": "bruno/azure-openai-service-api-students/02-Chat-completions.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/azure-openai-service-api-students/02-Chat-completions.bru",
+      "sizeBytes": 339
+    },
+    {
+      "name": "bruno/azure-openai-service-api-students/03-Image-Generations.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/azure-openai-service-api-students/03-Image-Generations.bru",
+      "sizeBytes": 357
+    },
+    {
+      "name": "bruno/azure-openai-service-api-students/04-Responses.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/azure-openai-service-api-students/04-Responses.bru",
+      "sizeBytes": 251
+    },
+    {
+      "name": "bruno/azure-openai-service-api-students/05-Image-Edits.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/azure-openai-service-api-students/05-Image-Edits.bru",
+      "sizeBytes": 516
+    },
+    {
+      "name": "bruno/azure-openai-service-api-students/environments/local.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/azure-openai-service-api-students/environments/local.bru",
+      "sizeBytes": 324
+    },
+    {
+      "name": "bruno/gemini-enterprise-agent-platform-glm-service-api-students/01-Chat-Completions.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/gemini-enterprise-agent-platform-glm-service-api-students/01-Chat-Completions.bru",
+      "sizeBytes": 372
+    },
+    {
+      "name": "bruno/gemini-enterprise-agent-platform-glm-service-api-students/environments/local.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/gemini-enterprise-agent-platform-glm-service-api-students/environments/local.bru",
+      "sizeBytes": 89
+    },
+    {
+      "name": "bruno/gemini-service-api-students/01-Chat-Completions.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/gemini-service-api-students/01-Chat-Completions.bru",
+      "sizeBytes": 336
+    },
+    {
+      "name": "bruno/gemini-service-api-students/02-Stream-Generate-Content.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/gemini-service-api-students/02-Stream-Generate-Content.bru",
+      "sizeBytes": 780
+    },
+    {
+      "name": "bruno/gemini-service-api-students/03-Generate-Content.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/gemini-service-api-students/03-Generate-Content.bru",
+      "sizeBytes": 760
+    },
+    {
+      "name": "bruno/gemini-service-api-students/environments/local.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/gemini-service-api-students/environments/local.bru",
+      "sizeBytes": 243
+    },
+    {
+      "name": "bruno/microsoft-foundry-deepseek-service-api-students/01-Chat-Completions.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/microsoft-foundry-deepseek-service-api-students/01-Chat-Completions.bru",
+      "sizeBytes": 535
+    },
+    {
+      "name": "bruno/microsoft-foundry-deepseek-service-api-students/02-Responses.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/microsoft-foundry-deepseek-service-api-students/02-Responses.bru",
+      "sizeBytes": 258
+    },
+    {
+      "name": "bruno/microsoft-foundry-deepseek-service-api-students/environments/local.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/microsoft-foundry-deepseek-service-api-students/environments/local.bru",
+      "sizeBytes": 167
+    },
+    {
+      "name": "openapi3/aws-bedrock-qwen-service-api-for-students.json",
+      "category": "Modified OpenAPI 3",
+      "path": "./downloads/direct-clients/openapi3/aws-bedrock-qwen-service-api-for-students.json",
+      "sizeBytes": 22281
+    },
+    {
+      "name": "openapi3/azure-openai-service-api-students.json",
+      "category": "Modified OpenAPI 3",
+      "path": "./downloads/direct-clients/openapi3/azure-openai-service-api-students.json",
+      "sizeBytes": 44960
+    },
+    {
+      "name": "openapi3/gemini-enterprise-agent-platform-glm-service-api-students.json",
+      "category": "Modified OpenAPI 3",
+      "path": "./downloads/direct-clients/openapi3/gemini-enterprise-agent-platform-glm-service-api-students.json",
+      "sizeBytes": 28769
+    },
+    {
+      "name": "openapi3/gemini-service-api-students.json",
+      "category": "Modified OpenAPI 3",
+      "path": "./downloads/direct-clients/openapi3/gemini-service-api-students.json",
+      "sizeBytes": 49809
+    },
+    {
+      "name": "openapi3/microsoft-foundry-deepseek-service-api-students.json",
+      "category": "Modified OpenAPI 3",
+      "path": "./downloads/direct-clients/openapi3/microsoft-foundry-deepseek-service-api-students.json",
+      "sizeBytes": 15001
+    },
+    {
+      "name": "postman/aws-bedrock-qwen-service-api-for-students.postman.json",
+      "category": "Postman Collections",
+      "path": "./downloads/direct-clients/postman/aws-bedrock-qwen-service-api-for-students.postman.json",
+      "sizeBytes": 4962
+    },
+    {
+      "name": "postman/azure-openai-service-api-students.postman.json",
+      "category": "Postman Collections",
+      "path": "./downloads/direct-clients/postman/azure-openai-service-api-students.postman.json",
+      "sizeBytes": 7760
+    },
+    {
+      "name": "postman/gemini-enterprise-agent-platform-glm-service-api-students.postman.json",
+      "category": "Postman Collections",
+      "path": "./downloads/direct-clients/postman/gemini-enterprise-agent-platform-glm-service-api-students.postman.json",
+      "sizeBytes": 1805
+    },
+    {
+      "name": "postman/gemini-service-api-students.postman.json",
+      "category": "Postman Collections",
+      "path": "./downloads/direct-clients/postman/gemini-service-api-students.postman.json",
+      "sizeBytes": 5796
+    },
+    {
+      "name": "postman/microsoft-foundry-deepseek-service-api-students.postman.json",
+      "category": "Postman Collections",
+      "path": "./downloads/direct-clients/postman/microsoft-foundry-deepseek-service-api-students.postman.json",
+      "sizeBytes": 3435
+    },
+    {
+      "name": "vscode-rest-client/aws-bedrock-qwen-service-api-(for-students).http",
+      "category": "VS Code REST Client",
+      "path": "./downloads/direct-clients/vscode-rest-client/aws-bedrock-qwen-service-api-(for-students).http",
+      "sizeBytes": 1249
+    },
+    {
+      "name": "vscode-rest-client/azure-openai-service-api-(students).http",
+      "category": "VS Code REST Client",
+      "path": "./downloads/direct-clients/vscode-rest-client/azure-openai-service-api-(students).http",
+      "sizeBytes": 1848
+    },
+    {
+      "name": "vscode-rest-client/gemini-enterprise-agent-platform-glm-service-api-(students).http",
+      "category": "VS Code REST Client",
+      "path": "./downloads/direct-clients/vscode-rest-client/gemini-enterprise-agent-platform-glm-service-api-(students).http",
+      "sizeBytes": 517
+    },
+    {
+      "name": "vscode-rest-client/gemini-service-api-(students).http",
+      "category": "VS Code REST Client",
+      "path": "./downloads/direct-clients/vscode-rest-client/gemini-service-api-(students).http",
+      "sizeBytes": 1893
+    },
+    {
+      "name": "vscode-rest-client/microsoft-foundry-deepseek-service-api-(students).http",
+      "category": "VS Code REST Client",
+      "path": "./downloads/direct-clients/vscode-rest-client/microsoft-foundry-deepseek-service-api-(students).http",
+      "sizeBytes": 925
+    }
+  ]
+}

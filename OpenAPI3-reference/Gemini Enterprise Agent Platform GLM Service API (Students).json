@@ -1,0 +1,653 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "Gemini Enterprise Agent Platform GLM Service API (Students)",
+        "description": "Gemini Enterprise Agent Platform OpenAPI for completions and search. \n<table style=\"border-collapse: collapse;\">\n    <tr>\n        <td style=\"border:1px solid;\"><b>API / operation</b></td>\n        <td style=\"border:1px solid;\"><b>Model</b></td>\n        <td style=\"border:1px solid;\"><b>Rate limit per minute</b></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\">Chat Completions</td>\n        <td style=\"border:1px solid;\">zai-org/glm-5.2-maas</td>\n        <td style=\"border:1px solid;\">60</td>\n    </tr>\n</table>\n<p>AI Credits apply across HKU GenAI App and Developer Portal. For top-up, data privacy, and other information, please refer to the <a href=\"https://its.hku.hk/services/ai-as-a-service/hku-genai/\">HKU GenAI Tools</a> page.</p>\n<p>Agentic AI coding documentation for GitHub Copilot, ChatGPT (Codex), and Cursor is available at <a href=\"https://genai.hku.hk/agentic-ai\">https://genai.hku.hk/agentic-ai</a>.</p>",
+        "version": "1.0"
+    },
+    "servers": [
+        {
+            "url": "https://api.hku.hk/vertexai/student"
+        }
+    ],
+    "paths": {
+        "/chat/completions": {
+            "post": {
+                "summary": "Chat Completions",
+                "description": "Creates a completion for the chat message / image generation",
+                "operationId": "generate-content",
+                "requestBody": {
+                    "description": "Chat Completions: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/maas/capabilities/function-calling",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/glm-request-body-example"
+                            },
+                            "example": {
+                                "model": "zai-org/glm-5.2-maas",
+                                "stream": true,
+                                "messages": [
+                                    {
+                                        "role": "user",
+                                        "content": "Summer travel plan to Paris"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/response-body-sample"
+                                },
+                                "example": {
+                                    "choices": [
+                                        {
+                                            "finish_reason": "stop",
+                                            "index": 0,
+                                            "logprobs": null,
+                                            "matched_stop": 151645,
+                                            "message": {
+                                                "content": "Actually, there seems to be an error in the data I received. New Delhi is currently experiencing much warmer weather than this (typically over 90°F in this season), and Boston at 75°F seems plausible for a spring/summer day, but New Delhi at 50°F is unusually cold.\n\nLet me verify this again by checking the current weather for both cities once more.\n<tool_call>\n{\"name\": \"get_current_weather\", \"arguments\": {\"location\": \"Boston, MA\", \"unit\": \"fahrenheit\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_current_weather\", \"arguments\": {\"location\": \"New Delhi, India\", \"unit\": \"fahrenheit\"}}\n</tool_call>",
+                                                "reasoning_content": null,
+                                                "role": "assistant",
+                                                "tool_calls": null
+                                            }
+                                        }
+                                    ],
+                                    "created": 1772631952,
+                                    "id": "jzeoaeysJoLM1e8Pso_tsAU",
+                                    "metadata": {
+                                        "weight_version": "default"
+                                    },
+                                    "model": "qwen/qwen3-next-80b-a3b-instruct-maas",
+                                    "object": "chat.completion",
+                                    "usage": {
+                                        "completion_tokens": 140,
+                                        "extra_properties": {
+                                            "google": {
+                                                "traffic_type": "ON_DEMAND"
+                                            }
+                                        },
+                                        "prompt_tokens": 153,
+                                        "prompt_tokens_details": null,
+                                        "reasoning_tokens": 0,
+                                        "total_tokens": 293
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "response-body-sample": {
+                "type": "object",
+                "properties": {
+                    "choices": {
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "finish_reason",
+                                "index",
+                                "logprobs",
+                                "matched_stop",
+                                "message"
+                            ],
+                            "type": "object",
+                            "properties": {
+                                "finish_reason": {
+                                    "type": "string",
+                                    "description": "The reason the model stopped generating tokens (e.g., 'stop', 'length', 'content_filter', 'tool_calls')."
+                                },
+                                "index": {
+                                    "type": "integer",
+                                    "description": "The position of this choice in the returned choices array (0-based)."
+                                },
+                                "logprobs": {
+                                    "description": "Optional log probability data for generated tokens, if requested. Can be null or an object depending on configuration."
+                                },
+                                "matched_stop": {
+                                    "type": "integer",
+                                    "description": "Identifier or index of the stop sequence that caused generation to end, if applicable."
+                                },
+                                "message": {
+                                    "type": "object",
+                                    "properties": {
+                                        "content": {
+                                            "type": "string",
+                                            "description": "Natural-language content of the assistant message."
+                                        },
+                                        "reasoning_content": {
+                                            "description": "Optional field containing the model's intermediate reasoning or chain-of-thought, if present and exposed."
+                                        },
+                                        "role": {
+                                            "type": "string",
+                                            "description": "Role of the message author (e.g., 'assistant', 'user', or 'system')."
+                                        },
+                                        "tool_calls": {
+                                            "description": "Optional list or structure describing any tool/function calls the model requested during this message."
+                                        }
+                                    },
+                                    "description": "The chat message produced by the model for this choice."
+                                }
+                            },
+                            "description": "A single completion choice produced by the model."
+                        },
+                        "description": "List of completion choices generated for this request."
+                    },
+                    "created": {
+                        "type": "integer",
+                        "description": "Unix timestamp (in seconds) indicating when the completion was created."
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "Unique identifier for this completion response."
+                    },
+                    "metadata": {
+                        "type": "object",
+                        "properties": {
+                            "weight_version": {
+                                "type": "string",
+                                "description": "Identifier for the specific model weight or version used to generate the response."
+                            }
+                        },
+                        "description": "Additional metadata about the model or request."
+                    },
+                    "model": {
+                        "type": "string",
+                        "description": "Name or identifier of the model that generated this completion."
+                    },
+                    "object": {
+                        "type": "string",
+                        "description": "Type discriminator for this object (e.g., 'chat.completion')."
+                    },
+                    "usage": {
+                        "type": "object",
+                        "properties": {
+                            "completion_tokens": {
+                                "type": "integer",
+                                "description": "Number of tokens generated by the model in the response."
+                            },
+                            "extra_properties": {
+                                "type": "object",
+                                "properties": {
+                                    "google": {
+                                        "type": "object",
+                                        "properties": {
+                                            "traffic_type": {
+                                                "type": "string",
+                                                "description": "Traffic classification label (e.g., 'ON_DEMAND') used for routing, billing, or analytics."
+                                            }
+                                        },
+                                        "description": "Usage metadata specific to Google or a Google-related integration."
+                                    }
+                                },
+                                "description": "Provider- or integration-specific usage metadata."
+                            },
+                            "prompt_tokens": {
+                                "type": "integer",
+                                "description": "Number of tokens in the prompt (input) sent to the model."
+                            },
+                            "prompt_tokens_details": {
+                                "description": "Optional detailed breakdown of prompt token usage (e.g., by message role or section), if available."
+                            },
+                            "reasoning_tokens": {
+                                "type": "integer",
+                                "description": "Number of tokens attributed to internal reasoning or chain-of-thought, if tracked."
+                            },
+                            "total_tokens": {
+                                "type": "integer",
+                                "description": "Total number of tokens used for the request, including prompt, completion, and any reasoning tokens."
+                            }
+                        },
+                        "description": "Token usage and related accounting information for this request."
+                    }
+                },
+                "description": "Chat completion response object returned by the model.",
+                "example": {
+                    "choices": [
+                        {
+                            "finish_reason": "stop",
+                            "index": 0,
+                            "logprobs": null,
+                            "matched_stop": 151645,
+                            "message": {
+                                "content": "Actually, there seems to be an error in the data I received. New Delhi is currently experiencing much warmer weather than this (typically over 90°F in this season), and Boston at 75°F seems plausible for a spring/summer day, but New Delhi at 50°F is unusually cold.\n\nLet me verify this again by checking the current weather for both cities once more.\n<tool_call>\n{\"name\": \"get_current_weather\", \"arguments\": {\"location\": \"Boston, MA\", \"unit\": \"fahrenheit\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_current_weather\", \"arguments\": {\"location\": \"New Delhi, India\", \"unit\": \"fahrenheit\"}}\n</tool_call>",
+                                "reasoning_content": null,
+                                "role": "assistant",
+                                "tool_calls": null
+                            }
+                        }
+                    ],
+                    "created": 1772631952,
+                    "id": "jzeoaeysJoLM1e8Pso_tsAU",
+                    "metadata": {
+                        "weight_version": "default"
+                    },
+                    "model": "qwen/qwen3-next-80b-a3b-instruct-maas",
+                    "object": "chat.completion",
+                    "usage": {
+                        "completion_tokens": 140,
+                        "extra_properties": {
+                            "google": {
+                                "traffic_type": "ON_DEMAND"
+                            }
+                        },
+                        "prompt_tokens": 153,
+                        "prompt_tokens_details": null,
+                        "reasoning_tokens": 0,
+                        "total_tokens": 293
+                    }
+                }
+            },
+            "qwen-request-body-example": {
+                "type": "object",
+                "properties": {
+                    "model": {
+                        "type": "string",
+                        "description": "Identifier of the model to use for this chat completion request."
+                    },
+                    "messages": {
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "role",
+                                "content"
+                            ],
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "type": "string",
+                                    "description": "Role of the message sender. Common values include 'user', 'assistant', and 'tool'."
+                                },
+                                "content": {
+                                    "type": "string",
+                                    "description": "Text content of the message as seen by the recipient."
+                                },
+                                "tool_calls": {
+                                    "type": "array",
+                                    "items": {
+                                        "required": [
+                                            "function",
+                                            "id",
+                                            "type"
+                                        ],
+                                        "type": "object",
+                                        "properties": {
+                                            "function": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "arguments": {
+                                                        "type": "string",
+                                                        "description": "Arguments for the function call, typically a JSON-encoded string matching the tool's parameter schema."
+                                                    },
+                                                    "name": {
+                                                        "type": "string",
+                                                        "description": "Name of the function/tool to invoke."
+                                                    }
+                                                },
+                                                "description": "Function to invoke, including its name and argument payload."
+                                            },
+                                            "id": {
+                                                "type": "string",
+                                                "description": "Unique identifier for this specific tool call instance, used to correlate with subsequent tool responses."
+                                            },
+                                            "type": {
+                                                "type": "string",
+                                                "description": "Type of the tool call. Usually 'function' for function/tool invocations."
+                                            }
+                                        },
+                                        "description": "Description of a single tool/function call requested by the assistant."
+                                    },
+                                    "description": "Optional list of tool/function calls that the assistant is requesting be executed."
+                                },
+                                "tool_call_id": {
+                                    "type": "string",
+                                    "description": "Identifier of the tool call that this tool message is responding to, matching the 'id' of a previous tool call."
+                                }
+                            },
+                            "description": "A single chat message in the conversation."
+                        },
+                        "description": "Ordered list of messages that form the conversation history, including user, assistant, and tool messages."
+                    },
+                    "tools": {
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "type",
+                                "function"
+                            ],
+                            "type": "object",
+                            "properties": {
+                                "type": {
+                                    "type": "string",
+                                    "description": "Type of tool. Typically 'function' for function-style tools."
+                                },
+                                "function": {
+                                    "type": "object",
+                                    "properties": {
+                                        "name": {
+                                            "type": "string",
+                                            "description": "Name of the function as referenced in tool calls."
+                                        },
+                                        "description": {
+                                            "type": "string",
+                                            "description": "Human-readable description of what the function does and when it should be used."
+                                        },
+                                        "parameters": {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "description": "JSON Schema type for the root of the parameters object (typically 'object')."
+                                                },
+                                                "properties": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "location": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "type": {
+                                                                    "type": "string",
+                                                                    "description": "JSON Schema type for the 'location' value (typically 'string')."
+                                                                },
+                                                                "description": {
+                                                                    "type": "string",
+                                                                    "description": "Human-readable description of the location parameter (e.g., city name and optional region/country)."
+                                                                }
+                                                            },
+                                                            "description": "Schema for the 'location' parameter, representing the place to get weather for."
+                                                        },
+                                                        "unit": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "type": {
+                                                                    "type": "string",
+                                                                    "description": "JSON Schema type for the 'unit' value (typically 'string')."
+                                                                },
+                                                                "enum": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string",
+                                                                        "description": "A single allowed unit value."
+                                                                    },
+                                                                    "description": "Allowed string values for the unit parameter (e.g., ['celsius', 'fahrenheit'])."
+                                                                }
+                                                            },
+                                                            "description": "Schema for the 'unit' parameter, representing the temperature unit."
+                                                        }
+                                                    },
+                                                    "description": "Map of parameter names to their JSON Schema definitions."
+                                                },
+                                                "required": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string",
+                                                        "description": "Name of a required parameter."
+                                                    },
+                                                    "description": "List of parameter names that are required when calling this function."
+                                                }
+                                            },
+                                            "description": "JSON Schema describing the parameters that the function accepts."
+                                        }
+                                    },
+                                    "description": "Metadata describing the function, including its name, description, and parameter schema."
+                                }
+                            },
+                            "description": "Definition of a single tool/function available to the model."
+                        },
+                        "description": "List of tools (functions) that the model is allowed to call during this chat."
+                    },
+                    "tool_choice": {
+                        "type": "string",
+                        "description": "Strategy for tool usage, such as 'none', 'auto', or the name of a specific tool to force. Controls whether and how the model may call tools."
+                    }
+                },
+                "description": "Request payload schema for creating a chat completion with tool (function) calling.",
+                "example": {
+                    "type": "object",
+                    "description": "Request payload schema for creating a chat completion with tool (function) calling.",
+                    "properties": {
+                        "model": {
+                            "type": "string",
+                            "description": "Identifier of the model to use for this chat completion request."
+                        },
+                        "messages": {
+                            "type": "array",
+                            "description": "Ordered list of messages that form the conversation history, including user, assistant, and tool messages.",
+                            "items": {
+                                "type": "object",
+                                "description": "A single chat message in the conversation.",
+                                "properties": {
+                                    "role": {
+                                        "type": "string",
+                                        "description": "Role of the message sender. Common values include 'user', 'assistant', and 'tool'."
+                                    },
+                                    "content": {
+                                        "type": "string",
+                                        "description": "Text content of the message as seen by the recipient."
+                                    },
+                                    "tool_calls": {
+                                        "type": "array",
+                                        "description": "Optional list of tool/function calls that the assistant is requesting be executed.",
+                                        "items": {
+                                            "type": "object",
+                                            "description": "Description of a single tool/function call requested by the assistant.",
+                                            "properties": {
+                                                "function": {
+                                                    "type": "object",
+                                                    "description": "Function to invoke, including its name and argument payload.",
+                                                    "properties": {
+                                                        "arguments": {
+                                                            "type": "string",
+                                                            "description": "Arguments for the function call, typically a JSON-encoded string matching the tool's parameter schema."
+                                                        },
+                                                        "name": {
+                                                            "type": "string",
+                                                            "description": "Name of the function/tool to invoke."
+                                                        }
+                                                    }
+                                                },
+                                                "id": {
+                                                    "type": "string",
+                                                    "description": "Unique identifier for this specific tool call instance, used to correlate with subsequent tool responses."
+                                                },
+                                                "type": {
+                                                    "type": "string",
+                                                    "description": "Type of the tool call. Usually 'function' for function/tool invocations."
+                                                }
+                                            },
+                                            "required": [
+                                                "function",
+                                                "id",
+                                                "type"
+                                            ]
+                                        }
+                                    },
+                                    "tool_call_id": {
+                                        "type": "string",
+                                        "description": "Identifier of the tool call that this tool message is responding to, matching the 'id' of a previous tool call."
+                                    }
+                                },
+                                "required": [
+                                    "role",
+                                    "content"
+                                ]
+                            }
+                        },
+                        "tools": {
+                            "type": "array",
+                            "description": "List of tools (functions) that the model is allowed to call during this chat.",
+                            "items": {
+                                "type": "object",
+                                "description": "Definition of a single tool/function available to the model.",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "description": "Type of tool. Typically 'function' for function-style tools."
+                                    },
+                                    "function": {
+                                        "type": "object",
+                                        "description": "Metadata describing the function, including its name, description, and parameter schema.",
+                                        "properties": {
+                                            "name": {
+                                                "type": "string",
+                                                "description": "Name of the function as referenced in tool calls."
+                                            },
+                                            "description": {
+                                                "type": "string",
+                                                "description": "Human-readable description of what the function does and when it should be used."
+                                            },
+                                            "parameters": {
+                                                "type": "object",
+                                                "description": "JSON Schema describing the parameters that the function accepts.",
+                                                "properties": {
+                                                    "type": {
+                                                        "type": "string",
+                                                        "description": "JSON Schema type for the root of the parameters object (typically 'object')."
+                                                    },
+                                                    "properties": {
+                                                        "type": "object",
+                                                        "description": "Map of parameter names to their JSON Schema definitions.",
+                                                        "properties": {
+                                                            "location": {
+                                                                "type": "object",
+                                                                "description": "Schema for the 'location' parameter, representing the place to get weather for.",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "description": "JSON Schema type for the 'location' value (typically 'string')."
+                                                                    },
+                                                                    "description": {
+                                                                        "type": "string",
+                                                                        "description": "Human-readable description of the location parameter (e.g., city name and optional region/country)."
+                                                                    }
+                                                                }
+                                                            },
+                                                            "unit": {
+                                                                "type": "object",
+                                                                "description": "Schema for the 'unit' parameter, representing the temperature unit.",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "description": "JSON Schema type for the 'unit' value (typically 'string')."
+                                                                    },
+                                                                    "enum": {
+                                                                        "type": "array",
+                                                                        "description": "Allowed string values for the unit parameter (e.g., ['celsius', 'fahrenheit']).",
+                                                                        "items": {
+                                                                            "type": "string",
+                                                                            "description": "A single allowed unit value."
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "required": {
+                                                        "type": "array",
+                                                        "description": "List of parameter names that are required when calling this function.",
+                                                        "items": {
+                                                            "type": "string",
+                                                            "description": "Name of a required parameter."
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "type",
+                                    "function"
+                                ]
+                            }
+                        },
+                        "tool_choice": {
+                            "type": "string",
+                            "description": "Strategy for tool usage, such as 'none', 'auto', or the name of a specific tool to force. Controls whether and how the model may call tools."
+                        }
+                    }
+                }
+            },
+            "glm-request-body-example": {
+                "required": [
+                    "model",
+                    "messages"
+                ],
+                "type": "object",
+                "properties": {
+                    "model": {
+                        "type": "string",
+                        "description": "Identifier of the model to use for generating the response, e.g. 'zai-org/glm-4.7-maas'."
+                    },
+                    "stream": {
+                        "type": "boolean",
+                        "description": "Whether to stream partial response chunks as they are generated (true) or return a single complete response (false)."
+                    },
+                    "messages": {
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "role",
+                                "content"
+                            ],
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "type": "string",
+                                    "description": "The role of the message author. Common values include 'user', 'assistant', and 'system'."
+                                },
+                                "content": {
+                                    "type": "string",
+                                    "description": "The natural-language content of the message."
+                                }
+                            },
+                            "description": "A single message in the conversation."
+                        },
+                        "description": "Ordered list of messages that make up the conversation so far, including user and assistant turns."
+                    }
+                },
+                "description": "Request payload for a chat-completion-style API call.",
+                "example": {
+                    "model": "zai-org/glm-5.2-maas",
+                    "stream": true,
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": "Summer travel plan to Paris"
+                        }
+                    ]
+                }
+            }
+        },
+        "securitySchemes": {
+            "apiKeyHeader": {
+                "type": "apiKey",
+                "name": "api-key",
+                "in": "header"
+            },
+            "apiKeyQuery": {
+                "type": "apiKey",
+                "name": "subscription-key",
+                "in": "query"
+            }
+        }
+    },
+    "security": [
+        {
+            "apiKeyHeader": []
+        },
+        {
+            "apiKeyQuery": []
+        }
+    ]
+}

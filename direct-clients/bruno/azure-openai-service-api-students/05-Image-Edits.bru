@@ -1,0 +1,28 @@
+meta {
+  name: Image Edits
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/{{deployment_id_image_edits}}/images/edits
+}
+
+headers {
+  api-key: {{apiKey}}
+  Accept: application/json
+}
+
+body:json {
+  "image": {
+      "data": "<base64-image-data>",
+      "contentType": "image/png",
+      "fileName": "input.png"
+    },
+    "prompt": "Remove the object in the center",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1,
+    "output_format": "png",
+    "output_compression": 100
+}

@@ -1,0 +1,96 @@
+### Gemini Service API (Students)
+# Set HKU_API_KEY in your environment or in the VS Code workspace.
+# This file never contains the key.
+
+### Chat Completions
+POST https://api.hku.hk/gemini/student/chat/completions
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "model": "{{$dotenv HKU_MODEL_CHAT_COMPLETIONS}}",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hello!"
+    }
+  ]
+}
+
+
+### Stream Generate Content
+POST https://api.hku.hk/gemini/student/{{$dotenv HKU_DEPLOYMENT_ID_STREAM_GENERATE_CONTENT}}:streamGenerateContent
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "system_instruction": {
+    "parts": [
+      {
+        "text": "You are a helpful assistant."
+      }
+    ]
+  },
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "Explain quantum computing."
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "stopSequences": [
+      "End"
+    ],
+    "temperature": 0.7,
+    "topP": 0.8,
+    "topK": 10,
+    "thinkingConfig": {
+      "thinkingBudget": 1024
+    }
+  }
+}
+
+
+### Generate Content
+POST https://api.hku.hk/gemini/student/{{$dotenv HKU_DEPLOYMENT_ID_GENERATE_CONTENT}}:generateContent
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "system_instruction": {
+    "parts": [
+      {
+        "text": "You are a helpful assistant."
+      }
+    ]
+  },
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "Explain quantum computing."
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "stopSequences": [
+      "End"
+    ],
+    "temperature": 0.7,
+    "topP": 0.8,
+    "topK": 10,
+    "thinkingConfig": {
+      "thinkingBudget": 1024
+    }
+  }
+}
+

@@ -1,0 +1,27 @@
+meta {
+  name: Chat Completions
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/model/{{deployment_id_chat_completions}}/chat/completions
+}
+
+headers {
+  api-key: {{apiKey}}
+  Accept: application/json
+}
+
+body:json {
+  "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "text": "Hello"
+          }
+        ]
+      }
+    ]
+}

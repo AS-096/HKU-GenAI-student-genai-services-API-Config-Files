@@ -1,0 +1,272 @@
+{
+  "info": {
+    "_postman_id": "hku-genai-azure-openai-service-api-(students)",
+    "name": "Azure OpenAI Service API (Students)",
+    "description": "Generated for direct use with HKU GenAI Student APIs. Set apiKey in the environment; never save a real key to source control.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.hku.hk/openai/student",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "secret"
+    },
+    {
+      "key": "deployment_id_embeddings",
+      "value": "text-embedding-3-small",
+      "type": "string",
+      "description": "Choose one of: text-embedding-ada-002, text-embedding-3-small, text-embedding-3-large"
+    },
+    {
+      "key": "deployment_id_chat_completions",
+      "value": "gpt-6-luna",
+      "type": "string",
+      "description": "Choose one of: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra, o4-mini"
+    },
+    {
+      "key": "deployment_id_image_generations",
+      "value": "gpt-image-2.5-flare",
+      "type": "string",
+      "description": "Choose one of: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst"
+    },
+    {
+      "key": "model_responses",
+      "value": "gpt-4.1-nano",
+      "type": "string",
+      "description": "Choose one of: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, o4-mini, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra, gpt-5.3-codex"
+    },
+    {
+      "key": "deployment_id_image_edits",
+      "value": "gpt-image-2.5-flare",
+      "type": "string",
+      "description": "Choose one of: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst"
+    }
+  ],
+  "item": [
+    {
+      "name": "Embeddings",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/deployments/{{deployment_id_embeddings}}/embeddings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deployments",
+            "{{deployment_id_embeddings}}",
+            "embeddings"
+          ]
+        },
+        "description": "Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input\": \"The food was delicious and the waiter...\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Chat completions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/deployments/{{deployment_id_chat_completions}}/chat/completions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deployments",
+            "{{deployment_id_chat_completions}}",
+            "chat",
+            "completions"
+          ]
+        },
+        "description": "Creates a completion for the chat message",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Hello!\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Image Generations",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/{{deployment_id_image_generations}}/images/generations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "{{deployment_id_image_generations}}",
+            "images",
+            "generations"
+          ]
+        },
+        "description": "Request an image with caption, for generation of image.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"A multi-colored umbrella on the beach, disposable camera\",\n  \"size\": \"1024x1024\",\n  \"quality\": \"high\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Responses",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/responses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "responses"
+          ]
+        },
+        "description": "Creates a response for the chat message",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{model_responses}}\",\n  \"input\": \"This is a test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Image Edits",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/{{deployment_id_image_edits}}/images/edits",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "{{deployment_id_image_edits}}",
+            "images",
+            "edits"
+          ]
+        },
+        "description": "Image Edits",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"image\": {\n    \"data\": \"<base64-image-data>\",\n    \"contentType\": \"image/png\",\n    \"fileName\": \"input.png\"\n  },\n  \"prompt\": \"Remove the object in the center\",\n  \"size\": \"1024x1024\",\n  \"quality\": \"high\",\n  \"n\": 1,\n  \"output_format\": \"png\",\n  \"output_compression\": 100\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

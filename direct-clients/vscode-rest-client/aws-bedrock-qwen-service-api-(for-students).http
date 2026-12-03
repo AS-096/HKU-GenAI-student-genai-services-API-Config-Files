@@ -1,0 +1,63 @@
+### AWS Bedrock Qwen Service API (for Students)
+# Set HKU_API_KEY in your environment or in the VS Code workspace.
+# This file never contains the key.
+
+### Converse
+POST https://api.hku.hk/bedrock/student/model/{{$dotenv HKU_DEPLOYMENT_ID_CONVERSE}}/converse
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "Hello"
+        }
+      ]
+    }
+  ]
+}
+
+
+### Converse Stream
+POST https://api.hku.hk/bedrock/student/model/{{$dotenv HKU_DEPLOYMENT_ID_CONVERSE_STREAM}}/converse-stream
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "Hello"
+        }
+      ]
+    }
+  ]
+}
+
+
+### Chat Completions
+POST https://api.hku.hk/bedrock/student/model/{{$dotenv HKU_DEPLOYMENT_ID_CHAT_COMPLETIONS}}/chat/completions
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "Hello"
+        }
+      ]
+    }
+  ]
+}
+

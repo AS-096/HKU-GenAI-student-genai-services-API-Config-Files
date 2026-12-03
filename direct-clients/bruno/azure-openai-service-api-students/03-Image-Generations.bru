@@ -1,0 +1,20 @@
+meta {
+  name: Image Generations
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/{{deployment_id_image_generations}}/images/generations
+}
+
+headers {
+  api-key: {{apiKey}}
+  Accept: application/json
+}
+
+body:json {
+  "prompt": "A multi-colored umbrella on the beach, disposable camera",
+    "size": "1024x1024",
+    "quality": "high"
+}

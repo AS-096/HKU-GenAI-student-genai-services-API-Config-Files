@@ -1,0 +1,659 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "AWS Bedrock Qwen Service API (for Students)",
+    "version": "1.0",
+    "description": "Cleaned direct-use OpenAPI bundle derived from the HKU Developer Portal reference. Source documents are owned by HKU or the applicable rights holders and are not owned by this repository."
+  },
+  "servers": [
+    {
+      "url": "https://api.hku.hk/bedrock/student"
+    }
+  ],
+  "paths": {
+    "/model/{deployment-id}/converse": {
+      "post": {
+        "summary": "Converse",
+        "description": "Converse",
+        "operationId": "model",
+        "parameters": [
+          {
+            "name": "deployment-id",
+            "in": "path",
+            "description": "Acceptable values: qwen3-32b, qwen3-235b-a22b-2507, qwen3-next-80b-a3b, qwen3-coder-30b-a3b, qwen3-coder-480b-a35b, qwen3-coder-next, qwen3-vl-235b-a22b",
+            "required": true,
+            "schema": {
+              "enum": [
+                "qwen3-32b",
+                "qwen3-235b-a22b-2507",
+                "qwen3-next-80b-a3b",
+                "qwen3-coder-30b-a3b",
+                "qwen3-coder-480b-a35b",
+                "qwen3-coder-next",
+                "qwen3-vl-235b-a22b"
+              ],
+              "type": "string",
+              "default": "qwen3-32b"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-api-keys.html",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/converse-request-body-sample"
+              },
+              "example": {
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": [
+                      {
+                        "text": "Hello"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/converse-response-body-sample"
+                },
+                "example": {
+                  "metrics": {
+                    "latencyMs": 1018
+                  },
+                  "output": {
+                    "message": {
+                      "content": [
+                        {
+                          "text": "Hello!  How can I help you today?"
+                        }
+                      ],
+                      "role": "assistant"
+                    }
+                  },
+                  "stopReason": "end_turn",
+                  "usage": {
+                    "cacheReadInputTokenCount": 0,
+                    "cacheReadInputTokens": 0,
+                    "cacheWriteInputTokenCount": 0,
+                    "cacheWriteInputTokens": 0,
+                    "inputTokens": 8,
+                    "outputTokens": 16,
+                    "serverToolUsage": {},
+                    "totalTokens": 24
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model/{deployment-id}/converse-stream": {
+      "post": {
+        "summary": "Converse Stream",
+        "description": "Converse Stream",
+        "operationId": "69f95cc5a847591e3c1e0086",
+        "parameters": [
+          {
+            "name": "deployment-id",
+            "in": "path",
+            "description": "Acceptable values: qwen3-32b, qwen3-235b-a22b-2507, qwen3-next-80b-a3b, qwen3-coder-30b-a3b, qwen3-coder-480b-a35b, qwen3-coder-next, qwen3-vl-235b-a22b",
+            "required": true,
+            "schema": {
+              "enum": [
+                "qwen3-32b",
+                "qwen3-235b-a22b-2507",
+                "qwen3-next-80b-a3b",
+                "qwen3-coder-30b-a3b",
+                "qwen3-coder-480b-a35b",
+                "qwen3-coder-next",
+                "qwen3-vl-235b-a22b"
+              ],
+              "type": "string",
+              "default": "qwen3-32b"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-api-keys.html",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/converse-request-body-sample"
+              },
+              "example": {
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": [
+                      {
+                        "text": "Hello"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/model/{deployment-id}/chat/completions": {
+      "post": {
+        "summary": "Chat Completions",
+        "description": "Chat Completions",
+        "operationId": "chat-completions",
+        "parameters": [
+          {
+            "name": "deployment-id",
+            "in": "path",
+            "description": "Acceptable values: qwen3-32b, qwen3-235b-a22b-2507, qwen3-next-80b-a3b, qwen3-coder-30b-a3b, qwen3-coder-480b-a35b, qwen3-coder-next, qwen3-vl-235b-a22b",
+            "required": true,
+            "schema": {
+              "enum": [
+                "qwen3-32b",
+                "qwen3-235b-a22b-2507",
+                "qwen3-next-80b-a3b",
+                "qwen3-coder-30b-a3b",
+                "qwen3-coder-480b-a35b",
+                "qwen3-coder-next",
+                "qwen3-vl-235b-a22b"
+              ],
+              "type": "string",
+              "default": "qwen3-32b"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/chat-completion-request-body-sample"
+              },
+              "example": {
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": [
+                      {
+                        "text": "Hello"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "converse-response-body-sample": {
+        "type": "object",
+        "properties": {
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "latencyMs": {
+                "type": "integer",
+                "description": "Total time, in milliseconds, taken to process the request and generate the response."
+              }
+            },
+            "description": "Performance metrics related to processing the request."
+          },
+          "output": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "array",
+                    "items": {
+                      "required": [
+                        "text"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "description": "The text content generated by the assistant."
+                        }
+                      },
+                      "description": "A single content block within the assistant's message."
+                    },
+                    "description": "A list of content blocks that make up the assistant's message."
+                  },
+                  "role": {
+                    "type": "string",
+                    "description": "The role of the message sender, typically `assistant`."
+                  }
+                },
+                "description": "The message generated by the assistant."
+              }
+            },
+            "description": "The assistant's generated output."
+          },
+          "stopReason": {
+            "type": "string",
+            "description": "The reason the assistant stopped generating output, such as reaching the end of the turn."
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "cacheReadInputTokenCount": {
+                "type": "integer",
+                "description": "Number of input tokens read from cache."
+              },
+              "cacheReadInputTokens": {
+                "type": "integer",
+                "description": "Total input tokens retrieved from cache."
+              },
+              "cacheWriteInputTokenCount": {
+                "type": "integer",
+                "description": "Number of input tokens written to cache."
+              },
+              "cacheWriteInputTokens": {
+                "type": "integer",
+                "description": "Total input tokens stored in cache."
+              },
+              "inputTokens": {
+                "type": "integer",
+                "description": "Number of tokens in the input prompt."
+              },
+              "outputTokens": {
+                "type": "integer",
+                "description": "Number of tokens generated in the assistant's response."
+              },
+              "serverToolUsage": {
+                "type": "object",
+                "description": "Usage details for any server-side tools invoked during request processing."
+              },
+              "totalTokens": {
+                "type": "integer",
+                "description": "Total number of tokens used, including input, output, and any applicable cached tokens."
+              }
+            },
+            "description": "Token usage information for the request and response."
+          }
+        },
+        "description": "Response object returned by the assistant API, including generated output, execution metrics, stop reason, and token usage details.",
+        "example": {
+          "metrics": {
+            "latencyMs": 1018
+          },
+          "output": {
+            "message": {
+              "content": [
+                {
+                  "text": "Hello!  How can I help you today?"
+                }
+              ],
+              "role": "assistant"
+            }
+          },
+          "stopReason": "end_turn",
+          "usage": {
+            "cacheReadInputTokenCount": 0,
+            "cacheReadInputTokens": 0,
+            "cacheWriteInputTokenCount": 0,
+            "cacheWriteInputTokens": 0,
+            "inputTokens": 8,
+            "outputTokens": 16,
+            "serverToolUsage": {},
+            "totalTokens": 24
+          }
+        }
+      },
+      "converse-file-request-body-sample": {
+        "required": [
+          "inferenceConfig",
+          "additionalModelRequestFields",
+          "messages"
+        ],
+        "type": "object",
+        "properties": {
+          "inferenceConfig": {
+            "required": [
+              "maxTokens",
+              "temperature"
+            ],
+            "type": "object",
+            "properties": {
+              "maxTokens": {
+                "type": "integer",
+                "description": "The maximum number of tokens the model can generate in the response."
+              },
+              "temperature": {
+                "type": "number",
+                "description": "Controls randomness in the model output. Lower values make responses more deterministic; higher values make them more creative."
+              }
+            },
+            "description": "Configuration settings that control how the model generates a response."
+          },
+          "additionalModelRequestFields": {
+            "required": [
+              "top_k"
+            ],
+            "type": "object",
+            "properties": {
+              "top_k": {
+                "type": "integer",
+                "description": "Limits token selection to the top K most likely tokens during generation."
+              }
+            },
+            "description": "Additional model-specific parameters used to control generation behavior."
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "required": [
+                "role",
+                "content"
+              ],
+              "type": "object",
+              "properties": {
+                "role": {
+                  "enum": [
+                    "user",
+                    "assistant"
+                  ],
+                  "type": "string",
+                  "description": "The role of the message sender."
+                },
+                "content": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "required": [
+                          "image"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "image": {
+                            "required": [
+                              "format",
+                              "source"
+                            ],
+                            "type": "object",
+                            "properties": {
+                              "format": {
+                                "enum": [
+                                  "png",
+                                  "jpeg",
+                                  "gif",
+                                  "webp",
+                                  "pdf"
+                                ],
+                                "type": "string",
+                                "description": "The file format."
+                              },
+                              "source": {
+                                "required": [
+                                  "bytes"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "bytes": {
+                                    "type": "string",
+                                    "description": "The base64-encoded image / pdf bytes."
+                                  }
+                                },
+                                "description": "The source data for the image."
+                              }
+                            },
+                            "description": "Image data provided to the model."
+                          }
+                        },
+                        "description": "An image content block."
+                      },
+                      {
+                        "required": [
+                          "text"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string",
+                            "description": "The text content sent to the model."
+                          }
+                        },
+                        "description": "A text content block."
+                      }
+                    ]
+                  },
+                  "description": "The content blocks included in the message. Each block may contain text or image data."
+                }
+              },
+              "description": "A single conversation message."
+            },
+            "description": "Conversation messages sent to the model."
+          }
+        },
+        "description": "Request payload for invoking a model with inference configuration, additional model-specific request fields, and conversation messages."
+      },
+      "converse-request-body-sample": {
+        "required": [
+          "messages"
+        ],
+        "type": "object",
+        "properties": {
+          "anthropic_version": {
+            "enum": [
+              "bedrock-2023-05-31"
+            ],
+            "type": "string",
+            "description": "The Anthropic API version to use for the request. For Amazon Bedrock, this must be set to the supported Bedrock Anthropic version.",
+            "example": "bedrock-2023-05-31"
+          },
+          "max_tokens": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "The maximum number of tokens the model is allowed to generate in the response.",
+            "example": 2000
+          },
+          "temperature": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number",
+            "description": "Controls the randomness of the model's output. Lower values produce more deterministic responses, while higher values produce more varied responses.",
+            "example": 1
+          },
+          "top_p": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number",
+            "description": "Controls nucleus sampling by limiting token selection to the smallest set of tokens whose cumulative probability is at least this value.",
+            "example": 1
+          },
+          "top_k": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Limits token sampling to the top K most likely tokens. A lower value makes output more focused; a higher value allows more variety.",
+            "example": 250
+          },
+          "messages": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "required": [
+                "role",
+                "content"
+              ],
+              "type": "object",
+              "properties": {
+                "role": {
+                  "enum": [
+                    "user",
+                    "assistant"
+                  ],
+                  "type": "string",
+                  "description": "The role of the message sender. Use `user` for input from the user and `assistant` for previous model responses.",
+                  "example": "user"
+                },
+                "content": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "required": [
+                      "type",
+                      "text"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "text"
+                        ],
+                        "type": "string",
+                        "description": "The type of content block. Currently only text content is supported.",
+                        "example": "text"
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "The text content of the message block.",
+                        "example": "hi"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "A content block within a message."
+                  },
+                  "description": "The content blocks that make up the message. Each block represents a piece of message content."
+                }
+              },
+              "additionalProperties": false,
+              "description": "A single message in the conversation."
+            },
+            "description": "A list of conversation messages to send to the model. Messages should be ordered chronologically."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request body schema for invoking an Anthropic Claude model on Amazon Bedrock using the Messages API format.",
+        "example": {
+          "anthropic_version": "bedrock-2023-05-31",
+          "max_tokens": 2000,
+          "temperature": 1,
+          "top_p": 1,
+          "top_k": 250,
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "hi"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "chat-completion-request-body-sample": {
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "required": [
+                "role",
+                "content"
+              ],
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "messages-request-body-sample": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "anthropic_version": {
+            "type": "string"
+          },
+          "max_tokens": {
+            "type": "integer"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "required": [
+                "role",
+                "content"
+              ],
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "array",
+                  "items": {
+                    "required": [
+                      "type",
+                      "text"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "apiKeyHeader": {
+        "type": "apiKey",
+        "name": "api-key",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKeyHeader": []
+    }
+  ]
+}

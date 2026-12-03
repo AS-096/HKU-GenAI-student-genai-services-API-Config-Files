@@ -1,0 +1,21 @@
+### Gemini Enterprise Agent Platform GLM Service API (Students)
+# Set HKU_API_KEY in your environment or in the VS Code workspace.
+# This file never contains the key.
+
+### Chat Completions
+POST https://api.hku.hk/vertexai/student/chat/completions
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "model": "zai-org/glm-5.2-maas",
+  "stream": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Summer travel plan to Paris"
+    }
+  ]
+}
+

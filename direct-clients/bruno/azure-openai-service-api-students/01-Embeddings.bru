@@ -1,0 +1,18 @@
+meta {
+  name: Embeddings
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/deployments/{{deployment_id_embeddings}}/embeddings
+}
+
+headers {
+  api-key: {{apiKey}}
+  Accept: application/json
+}
+
+body:json {
+  "input": "The food was delicious and the waiter..."
+}

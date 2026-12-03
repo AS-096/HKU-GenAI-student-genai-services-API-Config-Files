@@ -1,0 +1,45 @@
+meta {
+  name: Stream Generate Content
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/{{deployment_id_stream_generate_content}}:streamGenerateContent
+}
+
+headers {
+  api-key: {{apiKey}}
+  Accept: application/json
+}
+
+body:json {
+  "system_instruction": {
+      "parts": [
+        {
+          "text": "You are a helpful assistant."
+        }
+      ]
+    },
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Explain quantum computing."
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "stopSequences": [
+        "End"
+      ],
+      "temperature": 0.7,
+      "topP": 0.8,
+      "topK": 10,
+      "thinkingConfig": {
+        "thinkingBudget": 1024
+      }
+    }
+}

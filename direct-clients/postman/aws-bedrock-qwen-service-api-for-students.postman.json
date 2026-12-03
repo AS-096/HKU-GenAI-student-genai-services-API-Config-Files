@@ -1,0 +1,173 @@
+{
+  "info": {
+    "_postman_id": "hku-genai-aws-bedrock-qwen-service-api-(for-students)",
+    "name": "AWS Bedrock Qwen Service API (for Students)",
+    "description": "Generated for direct use with HKU GenAI Student APIs. Set apiKey in the environment; never save a real key to source control.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.hku.hk/bedrock/student",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "secret"
+    },
+    {
+      "key": "deployment_id_converse",
+      "value": "qwen3-32b",
+      "type": "string",
+      "description": "Choose one of: qwen3-32b, qwen3-235b-a22b-2507, qwen3-next-80b-a3b, qwen3-coder-30b-a3b, qwen3-coder-480b-a35b, qwen3-coder-next, qwen3-vl-235b-a22b"
+    },
+    {
+      "key": "deployment_id_converse_stream",
+      "value": "qwen3-32b",
+      "type": "string",
+      "description": "Choose one of: qwen3-32b, qwen3-235b-a22b-2507, qwen3-next-80b-a3b, qwen3-coder-30b-a3b, qwen3-coder-480b-a35b, qwen3-coder-next, qwen3-vl-235b-a22b"
+    },
+    {
+      "key": "deployment_id_chat_completions",
+      "value": "qwen3-32b",
+      "type": "string",
+      "description": "Choose one of: qwen3-32b, qwen3-235b-a22b-2507, qwen3-next-80b-a3b, qwen3-coder-30b-a3b, qwen3-coder-480b-a35b, qwen3-coder-next, qwen3-vl-235b-a22b"
+    }
+  ],
+  "item": [
+    {
+      "name": "Converse",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/model/{{deployment_id_converse}}/converse",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "model",
+            "{{deployment_id_converse}}",
+            "converse"
+          ]
+        },
+        "description": "Converse",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"text\": \"Hello\"\n        }\n      ]\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Converse Stream",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/model/{{deployment_id_converse_stream}}/converse-stream",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "model",
+            "{{deployment_id_converse_stream}}",
+            "converse-stream"
+          ]
+        },
+        "description": "Converse Stream",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"text\": \"Hello\"\n        }\n      ]\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Chat Completions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/model/{{deployment_id_chat_completions}}/chat/completions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "model",
+            "{{deployment_id_chat_completions}}",
+            "chat",
+            "completions"
+          ]
+        },
+        "description": "Chat Completions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"text\": \"Hello\"\n        }\n      ]\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

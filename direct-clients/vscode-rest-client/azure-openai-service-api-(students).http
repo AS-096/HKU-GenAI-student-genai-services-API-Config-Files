@@ -1,0 +1,76 @@
+### Azure OpenAI Service API (Students)
+# Set HKU_API_KEY in your environment or in the VS Code workspace.
+# This file never contains the key.
+
+### Embeddings
+POST https://api.hku.hk/openai/student/deployments/{{$dotenv HKU_DEPLOYMENT_ID_EMBEDDINGS}}/embeddings
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "input": "The food was delicious and the waiter..."
+}
+
+
+### Chat completions
+POST https://api.hku.hk/openai/student/deployments/{{$dotenv HKU_DEPLOYMENT_ID_CHAT_COMPLETIONS}}/chat/completions
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hello!"
+    }
+  ]
+}
+
+
+### Image Generations
+POST https://api.hku.hk/openai/student/{{$dotenv HKU_DEPLOYMENT_ID_IMAGE_GENERATIONS}}/images/generations
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "prompt": "A multi-colored umbrella on the beach, disposable camera",
+  "size": "1024x1024",
+  "quality": "high"
+}
+
+
+### Responses
+POST https://api.hku.hk/openai/student/v1/responses
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "model": "{{$dotenv HKU_MODEL_RESPONSES}}",
+  "input": "This is a test"
+}
+
+
+### Image Edits
+POST https://api.hku.hk/openai/student/{{$dotenv HKU_DEPLOYMENT_ID_IMAGE_EDITS}}/images/edits
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "image": {
+    "data": "<base64-image-data>",
+    "contentType": "image/png",
+    "fileName": "input.png"
+  },
+  "prompt": "Remove the object in the center",
+  "size": "1024x1024",
+  "quality": "high",
+  "n": 1,
+  "output_format": "png",
+  "output_compression": 100
+}
+

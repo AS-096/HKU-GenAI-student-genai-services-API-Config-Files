@@ -1,0 +1,27 @@
+meta {
+  name: Converse Stream
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/model/{{deployment_id_converse_stream}}/converse-stream
+}
+
+headers {
+  api-key: {{apiKey}}
+  Accept: application/json
+}
+
+body:json {
+  "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "text": "Hello"
+          }
+        ]
+      }
+    ]
+}

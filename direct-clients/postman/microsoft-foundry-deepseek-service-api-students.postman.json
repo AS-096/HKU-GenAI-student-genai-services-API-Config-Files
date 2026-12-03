@@ -1,0 +1,122 @@
+{
+  "info": {
+    "_postman_id": "hku-genai-microsoft-foundry-deepseek-service-api-(students)",
+    "name": "Microsoft Foundry DeepSeek Service API (Students)",
+    "description": "Generated for direct use with HKU GenAI Student APIs. Set apiKey in the environment; never save a real key to source control.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.hku.hk/foundry/student",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "secret"
+    },
+    {
+      "key": "model_chat_completions",
+      "value": "DeepSeek-V3.2",
+      "type": "string",
+      "description": "Choose one of: DeepSeek-V3.2, DeepSeek-V4-Flash, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash-1017, Kimi-K3.1-Pro"
+    },
+    {
+      "key": "model_responses",
+      "value": "DeepSeek-V4-Flash",
+      "type": "string",
+      "description": "Choose one of: DeepSeek-V3.2, DeepSeek-V4-Flash, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash-1017, Kimi-K3.1-Pro"
+    }
+  ],
+  "item": [
+    {
+      "name": "Chat Completions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/models/chat/completions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "models",
+            "chat",
+            "completions"
+          ]
+        },
+        "description": "Creates a completion for the chat message",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{model_chat_completions}}\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a helpful assistant.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"How many languages are in the world?\"\n    }\n  ],\n  \"temperature\": 0,\n  \"top_p\": 1,\n  \"max_tokens\": 2048\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Responses",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/openai/v1/responses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "openai",
+            "v1",
+            "responses"
+          ]
+        },
+        "description": "Responses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{model_responses}}\",\n  \"input\": \"This is a test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

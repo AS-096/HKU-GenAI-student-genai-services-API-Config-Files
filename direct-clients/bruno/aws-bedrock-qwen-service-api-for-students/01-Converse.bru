@@ -1,0 +1,27 @@
+meta {
+  name: Converse
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/model/{{deployment_id_converse}}/converse
+}
+
+headers {
+  api-key: {{apiKey}}
+  Accept: application/json
+}
+
+body:json {
+  "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "text": "Hello"
+          }
+        ]
+      }
+    ]
+}

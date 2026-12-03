@@ -1,0 +1,25 @@
+meta {
+  name: Chat Completions
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/chat/completions
+}
+
+headers {
+  api-key: {{apiKey}}
+  Accept: application/json
+}
+
+body:json {
+  "model": "zai-org/glm-5.2-maas",
+    "stream": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Summer travel plan to Paris"
+      }
+    ]
+}

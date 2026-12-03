@@ -1,0 +1,167 @@
+{
+  "info": {
+    "_postman_id": "hku-genai-gemini-service-api-(students)",
+    "name": "Gemini Service API (Students)",
+    "description": "Generated for direct use with HKU GenAI Student APIs. Set apiKey in the environment; never save a real key to source control.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.hku.hk/gemini/student",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "secret"
+    },
+    {
+      "key": "model_chat_completions",
+      "value": "gemini-4-hydrogen",
+      "type": "string",
+      "description": "Choose one of: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-4-carbon, gemini-4-hydrogen"
+    },
+    {
+      "key": "deployment_id_stream_generate_content",
+      "value": "gemini-2.5-flash",
+      "type": "string",
+      "description": "Choose one of: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image, gemini-4-carbon, gemini-4-hydrogen, gemini-nano-banana-2.1"
+    },
+    {
+      "key": "deployment_id_generate_content",
+      "value": "gemini-2.5-flash",
+      "type": "string",
+      "description": "Choose one of: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image, gemini-4-carbon, gemini-4-hydrogen, gemini-nano-banana-2.1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Chat Completions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/chat/completions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "chat",
+            "completions"
+          ]
+        },
+        "description": "Chat Completions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{model_chat_completions}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Hello!\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Stream Generate Content",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/{{deployment_id_stream_generate_content}}:streamGenerateContent",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "{{deployment_id_stream_generate_content}}:streamGenerateContent"
+          ]
+        },
+        "description": "Creates a completion for the chat message / image generation",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"system_instruction\": {\n    \"parts\": [\n      {\n        \"text\": \"You are a helpful assistant.\"\n      }\n    ]\n  },\n  \"contents\": [\n    {\n      \"role\": \"user\",\n      \"parts\": [\n        {\n          \"text\": \"Explain quantum computing.\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"stopSequences\": [\n      \"End\"\n    ],\n    \"temperature\": 0.7,\n    \"topP\": 0.8,\n    \"topK\": 10,\n    \"thinkingConfig\": {\n      \"thinkingBudget\": 1024\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Generate Content",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/{{deployment_id_generate_content}}:generateContent",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "{{deployment_id_generate_content}}:generateContent"
+          ]
+        },
+        "description": "Creates a completion for the chat message / image generation",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"system_instruction\": {\n    \"parts\": [\n      {\n        \"text\": \"You are a helpful assistant.\"\n      }\n    ]\n  },\n  \"contents\": [\n    {\n      \"role\": \"user\",\n      \"parts\": [\n        {\n          \"text\": \"Explain quantum computing.\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"stopSequences\": [\n      \"End\"\n    ],\n    \"temperature\": 0.7,\n    \"topP\": 0.8,\n    \"topK\": 10,\n    \"thinkingConfig\": {\n      \"thinkingBudget\": 1024\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1041 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "Gemini Service API (Students)",
+        "description": "<h4>Gemini APIs (Gemini Enterprise Agent Platform) for completions and search.</h4>\n<table style=\"border-collapse: collapse;\">\n    <tr>\n        <td style=\"border:1px solid;\"><b>API / operation</b></td>\n        <td style=\"border:1px solid;\"><b>Deployment ID</b></td>\n        <td style=\"border:1px solid;\"><b>Rate limit per minute</b></td>\n        <td style=\"border:1px solid;\"><b>Daily/Weekly quota</b></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\">Chat Completions/Generate Content</td>\n        <td style=\"border:1px solid;\">gemini-2.5-flash</td>\n        <td style=\"border:1px solid;\">60</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gemini-3-flash-preview</td>\n        <td style=\"border:1px solid;\">60</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gemini-3.1-pro-preview</td>\n        <td style=\"border:1px solid;\">60</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gemini-3.5-flash</td>\n        <td style=\"border:1px solid;\">60</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gemini-4-carbon</td>\n        <td style=\"border:1px solid;\">60</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gemini-4-hydrogen</td>\n        <td style=\"border:1px solid;\">60</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\">Generate Content</td>\n        <td style=\"border:1px solid;\">gemini-2.5-flash-image</td>\n        <td style=\"border:1px solid;\">1</td>\n        <td style=\"border:1px solid;\">70/week</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gemini-3-pro-image</td>\n        <td style=\"border:1px solid;\">1</td>\n        <td style=\"border:1px solid;\">15/week</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gemini-3.1-flash-image</td>\n        <td style=\"border:1px solid;\">1</td>\n        <td style=\"border:1px solid;\">35/week</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gemini-nano-banana-2.1</td>\n        <td style=\"border:1px solid;\">1</td>\n        <td style=\"border:1px solid;\">35/week</td>\n    </tr>\n</table>\n<p>AI Credits apply across HKU GenAI App and Developer Portal. For top-up, data privacy, and other information, please refer to the <a href=\"https://its.hku.hk/services/ai-as-a-service/hku-genai/\">HKU GenAI Tools</a> page.</p>\n<p>Agentic AI coding documentation for GitHub Copilot, ChatGPT (Codex), and Cursor is available at <a href=\"https://genai.hku.hk/agentic-ai\">https://genai.hku.hk/agentic-ai</a>.</p>",
+        "version": "1.0"
+    },
+    "servers": [
+        {
+            "url": "https://api.hku.hk/gemini/student"
+        }
+    ],
+    "paths": {
+        "/chat/completions": {
+            "post": {
+                "summary": "Chat Completions",
+                "operationId": "chat-completions",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/gemini-chat-completions-request-body-sample"
+                            },
+                            "example": {
+                                "model": "gemini-4-hydrogen",
+                                "messages": [
+                                    {
+                                        "role": "user",
+                                        "content": "Hello!"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/{deployment-id}:streamGenerateContent": {
+            "post": {
+                "summary": "Stream Generate Content",
+                "description": "Creates a completion for the chat message / image generation",
+                "operationId": "690332dc9fc2ca68ee4b52a6",
+                "parameters": [
+                    {
+                        "name": "deployment-id",
+                        "in": "path",
+                        "description": "Acceptable values: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image",
+                        "required": true,
+                        "schema": {
+                            "enum": [
+                                "gemini-2.5-flash",
+                                "gemini-3-flash-preview",
+                                "gemini-3.1-pro-preview",
+                                "gemini-3.5-flash",
+                                "gemini-2.5-flash-image",
+                                "gemini-3.1-flash-image",
+                                "gemini-3-pro-image"
+                            ],
+                            "type": "string",
+                            "default": "gemini-2.5-flash"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "Text generation: https://ai.google.dev/gemini-api/docs/text-generation and https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/inference#generationconfig <br>\nImage generation: https://ai.google.dev/gemini-api/docs/image-generation",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/gemini-request-body-sample"
+                            },
+                            "example": {
+                                "system_instruction": {
+                                    "parts": [
+                                        {
+                                            "text": "You are a helpful assistant."
+                                        }
+                                    ]
+                                },
+                                "contents": [
+                                    {
+                                        "role": "user",
+                                        "parts": [
+                                            {
+                                                "text": "Explain quantum computing."
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "generationConfig": {
+                                    "stopSequences": [
+                                        "End"
+                                    ],
+                                    "temperature": 0.7,
+                                    "topP": 0.8,
+                                    "topK": 10,
+                                    "thinkingConfig": {
+                                        "thinkingBudget": 1024
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/gemini-stream-response-body-sample"
+                                },
+                                "example": [
+                                    {
+                                        "candidates": [
+                                            {
+                                                "content": {
+                                                    "role": "model",
+                                                    "parts": [
+                                                        {
+                                                            "text": "Hello"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "usageMetadata": {
+                                            "trafficType": "ON_DEMAND"
+                                        },
+                                        "modelVersion": "gemini-2.5-flash",
+                                        "createTime": "2025-11-12T03:25:57.0000000+00:00",
+                                        "responseId": "Rf4TaeeDDsifrfcP_aXbsA4"
+                                    },
+                                    {
+                                        "candidates": [
+                                            {
+                                                "content": {
+                                                    "role": "model",
+                                                    "parts": [
+                                                        {
+                                                            "text": "! How can I help you today?"
+                                                        }
+                                                    ]
+                                                },
+                                                "finishReason": "STOP"
+                                            }
+                                        ],
+                                        "usageMetadata": {
+                                            "promptTokenCount": 12,
+                                            "candidatesTokenCount": 9,
+                                            "totalTokenCount": 21,
+                                            "trafficType": "ON_DEMAND",
+                                            "promptTokensDetails": [
+                                                {
+                                                    "modality": "TEXT",
+                                                    "tokenCount": 12
+                                                }
+                                            ],
+                                            "candidatesTokensDetails": [
+                                                {
+                                                    "modality": "TEXT",
+                                                    "tokenCount": 9
+                                                }
+                                            ]
+                                        },
+                                        "modelVersion": "gemini-2.5-flash",
+                                        "createTime": "2025-11-12T03:25:57.0000000+00:00",
+                                        "responseId": "Rf4TaeeDDsifrfcP_aXbsA4"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/{deployment-id}:generateContent": {
+            "post": {
+                "summary": "Generate Content",
+                "description": "Creates a completion for the chat message / image generation",
+                "operationId": "generate-content",
+                "parameters": [
+                    {
+                        "name": "deployment-id",
+                        "in": "path",
+                        "description": "Acceptable values: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image",
+                        "required": true,
+                        "schema": {
+                            "enum": [
+                                "gemini-2.5-flash",
+                                "gemini-3-flash-preview",
+                                "gemini-3.1-pro-preview",
+                                "gemini-3.5-flash",
+                                "gemini-2.5-flash-image",
+                                "gemini-3.1-flash-image",
+                                "gemini-3-pro-image"
+                            ],
+                            "type": "string",
+                            "default": "gemini-2.5-flash"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "Text generation: https://ai.google.dev/gemini-api/docs/text-generation and https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/inference#generationconfig <br>\nImage generation: https://ai.google.dev/gemini-api/docs/image-generation",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/gemini-request-body-sample"
+                            },
+                            "example": {
+                                "system_instruction": {
+                                    "parts": [
+                                        {
+                                            "text": "You are a helpful assistant."
+                                        }
+                                    ]
+                                },
+                                "contents": [
+                                    {
+                                        "role": "user",
+                                        "parts": [
+                                            {
+                                                "text": "Explain quantum computing."
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "generationConfig": {
+                                    "stopSequences": [
+                                        "End"
+                                    ],
+                                    "temperature": 0.7,
+                                    "topP": 0.8,
+                                    "topK": 10,
+                                    "thinkingConfig": {
+                                        "thinkingBudget": 1024
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/gemini-response-body-sample"
+                                },
+                                "example": {
+                                    "candidates": [
+                                        {
+                                            "content": {
+                                                "role": "model",
+                                                "parts": [
+                                                    {
+                                                        "text": "Quantum computing is a new type of computing that harnesses the principles of quantum mechanics to solve certain complex problems that are intractable for classical computers.\n\nTo understand it, let's break down the core concepts and how it differs from traditional computing:\n\n---\n\n### Classical Computing vs. Quantum Computing\n\n**1. Classical Computers (What you use every day):**\n*   **Bits:** The fundamental unit of information is a **bit**, which can be in one of two states: **0 or 1**. Think of a light switch that is either ON or OFF.\n*   **Processing:** They perform calculations by manipulating these 0s and 1s sequentially.\n\n**2. Quantum Computers:**\n*   **Qubits:** The fundamental unit is a **quantum bit, or qubit**. Unlike a classical bit, a qubit can exist in a state of **0, 1, or both 0 and 1 simultaneously**. This \"both at once\" state is called **superposition**.\n*   **Processing:** They leverage several bizarre quantum phenomena to perform calculations in fundamentally different ways.\n\n---\n\n### Key Quantum Phenomena that Power Qubits:\n\n1.  **Superposition:**\n    *   **Concept:** A qubit can exist in a combination of multiple states at the same time. Imagine a spinning coin: while it's spinning, it's neither heads nor tails, but a probabilistic combination of both. Only when it lands (measured) does it resolve into one definite state.\n    *   **Impact:** This allows a quantum computer to represent and process multiple pieces of information simultaneously. With just a few qubits, you can represent an exponentially larger number of possibilities than classical bits. For example, 2 qubits can be in 4 superposed states, 3 qubits in 8, and so on ($2^n$ states for $n$ qubits).\n\n2.  **Entanglement:**\n    *   **Concept:** Two or more qubits can become \"entangled,\" meaning their fates are linked, no matter how far apart they are. If you measure the state of one entangled qubit, you instantly know the state of the other(s). Einstein famously called this \"spooky action at a distance.\"\n    *   **Impact:** Entanglement allows qubits to work together in ways that amplify their computational power, enabling complex correlations and computations that are impossible with independent qubits. It's crucial for performing many quantum algorithms.\n\n3.  **Quantum Interference:**\n    *   **Concept:** Similar to how waves can interfere (amplify or cancel each other out), quantum computations are designed to allow the \"correct\" answers to interfere constructively (amplify) and the \"incorrect\" answers to interfere destructively (cancel out).\n    *   **Impact:** This is how quantum algorithms find the right solution among the vast number of possibilities explored by superposition and entanglement. They effectively \"steer\" the probabilities towards the desired outcome.\n\n---\n\n### How Quantum Computers \"Compute\":\n\nInstead of just processing one path of logic at a time, a quantum computer can:\n\n1.  **Set up qubits in superposition:** Representing all possible solutions to a problem simultaneously.\n2.  **Entangle them:** Creating complex relationships between these possibilities.\n3.  **Apply quantum gates:** These are like logical operations (AND, OR, NOT) for classical computers, but they manipulate the superpositions and entanglements in specific ways to perform calculations.\n4.  **Measure the results:** When the computation is complete, the qubits \"collapse\" from their superposition into definite 0s or 1s, revealing the most probable (and hopefully correct) answer.\n\n---\n\n### Why is it Powerful?\n\nQuantum computers aren't just faster classical computers; they approach problems in a fundamentally different way. This allows them to tackle specific types of problems that are practically impossible for even the most powerful supercomputers, such as:\n\n*   **Factoring large numbers:** (Shor's algorithm) This has implications for breaking much of today's public-key cryptography.\n*   **Simulating molecules and materials:** Crucial for drug discovery, materials science, and designing new catalysts.\n*   **Optimization problems:** Finding the best solution among a vast number of possibilities (e.g., logistics, financial modeling, machine learning).\n*   **Database searching:** (Grover's algorithm) Can speed up unstructured database searches.\n\n---\n\n### Current Status and Challenges:\n\n*   **Early Stages:** Quantum computing is still in its infancy. We are in the \"NISQ\" (Noisy Intermediate-Scale Quantum) era, meaning current quantum computers have a limited number of qubits (tens to hundreds) and are prone to errors.\n*   **Decoherence:** Qubits are very fragile. They easily lose their quantum properties (superposition and entanglement) due to interaction with their environment (heat, electromagnetic fields). This is called decoherence.\n*   **Error Correction:** Correcting these errors is extremely difficult and requires many more physical qubits to encode one reliable \"logical\" qubit.\n*   **Scalability:** Building stable quantum computers with thousands or millions of interconnected qubits is a massive engineering challenge.\n*   **Specific Problems:** Quantum computers won't replace classical computers for everyday tasks like browsing the web or word processing. They are specialized tools for specific, incredibly hard problems.\n\n---\n\n**In essence:** Quantum computing offers a paradigm shift in how we process information, moving beyond the binary limitations of classical bits to explore a universe of possibilities simultaneously, potentially unlocking solutions to some of humanity's most complex challenges."
+                                                    }
+                                                ]
+                                            },
+                                            "finishReason": "STOP",
+                                            "avgLogprobs": -0.367318230001335
+                                        }
+                                    ],
+                                    "usageMetadata": {
+                                        "promptTokenCount": 10,
+                                        "candidatesTokenCount": 1170,
+                                        "totalTokenCount": 2024,
+                                        "trafficType": "ON_DEMAND",
+                                        "promptTokensDetails": [
+                                            {
+                                                "modality": "TEXT",
+                                                "tokenCount": 10
+                                            }
+                                        ],
+                                        "candidatesTokensDetails": [
+                                            {
+                                                "modality": "TEXT",
+                                                "tokenCount": 1170
+                                            }
+                                        ],
+                                        "thoughtsTokenCount": 844
+                                    },
+                                    "modelVersion": "gemini-2.5-flash",
+                                    "createTime": "2025-10-31T07:57:05.0000000+00:00",
+                                    "responseId": "0WsEadDwFemR4dkP58exmQI"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "gemini-image-request-body-sample": {
+                "type": "object",
+                "properties": {
+                    "contents": {
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "role",
+                                "parts"
+                            ],
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "type": "string",
+                                    "description": "The role of the message sender (i.e. 'user', 'model'). Determines the conversational context."
+                                },
+                                "parts": {
+                                    "type": "array",
+                                    "items": {
+                                        "required": [
+                                            "text"
+                                        ],
+                                        "type": "object",
+                                        "properties": {
+                                            "text": {
+                                                "type": "string",
+                                                "description": "Text prompt or instruction for Gemini. For image generation, provide descriptive, narrative prompts specifying style, composition, lighting, and other details."
+                                            }
+                                        },
+                                        "description": "A single part of a message. Can be text or image data depending on the generation mode."
+                                    },
+                                    "description": "An array of message parts. Each part can be text for instructions/prompts, or inline_data for image inputs (e.g., base64-encoded). Supports multi-modal prompts for Gemini image generation modes like text-to-image, text+image editing, multi-image composition, and style transfer."
+                                }
+                            },
+                            "description": "A single conversational message, including the sender role and its content parts."
+                        },
+                        "description": "A sequence of conversational messages exchanged between the user and Gemini. Messages can contain text, images, or a combination, enabling text-to-image, image editing, style transfer, and multi-turn refinement."
+                    },
+                    "generationConfig": {
+                        "type": "object",
+                        "properties": {
+                            "responseModalities": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "description": "A single modality type for the AI response. Supported: 'Text', 'Image'."
+                                },
+                                "description": "List of modalities (e.g., 'Text', 'Image') that the Gemini model should produce. Defaults to both text and image. Set to ['Image'] for image-only output (ideal for text-to-image prompts)."
+                            },
+                            "imageConfig": {
+                                "type": "object",
+                                "properties": {
+                                    "aspectRatio": {
+                                        "type": "string",
+                                        "description": "Defaults to 1:1 square (1024×1024) unless specified. Supported ratios and their corresponding resolutions include '1:1' (1024×1024), '16:9' (1344×768), '4:3' (1184×864), '9:16' (768×1344), '21:9' (1536×672), '2:3' (832×1248), '3:2' (1248×832), '3:4' (864×1184), '4:5' (896×1152), and '5:4' (1152×896)."
+                                    }
+                                },
+                                "description": "Settings for controlling image generation output. Includes aspect ratio configuration for generated images."
+                            }
+                        },
+                        "description": "Configuration options controlling how Gemini generates its responses, including output modalities and image generation parameters."
+                    }
+                },
+                "description": "Root schema defining the structure of a request or configuration object for the Gemini generative AI API, supporting conversational text, image generation, editing, and multi-modal inputs."
+            },
+            "gemini-image-response-body-sample": {
+                "type": "object",
+                "properties": {
+                    "candidates": {
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "content",
+                                "finishReason"
+                            ],
+                            "type": "object",
+                            "properties": {
+                                "content": {
+                                    "type": "object",
+                                    "properties": {
+                                        "role": {
+                                            "type": "string",
+                                            "description": "The role of the entity that produced this content (e.g., 'assistant' for model output, 'user' for user input)."
+                                        },
+                                        "parts": {
+                                            "type": "array",
+                                            "items": {
+                                                "required": [
+                                                    "inlineData"
+                                                ],
+                                                "type": "object",
+                                                "properties": {
+                                                    "inlineData": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "mimeType": {
+                                                                "type": "string",
+                                                                "description": "The MIME type of the inline data (e.g., 'image/png', 'image/jpeg')."
+                                                            },
+                                                            "data": {
+                                                                "type": "string",
+                                                                "description": "Base64-encoded binary content representing the generated or processed media."
+                                                            }
+                                                        },
+                                                        "description": "Binary data embedded directly in the response (e.g., base64-encoded image). Used in Gemini's image generation and editing modes."
+                                                    }
+                                                },
+                                                "description": "A single content part, which can contain inline data for images or other binary media."
+                                            },
+                                            "description": "The individual content segments for this candidate. Each part can be text or inline data such as an image."
+                                        }
+                                    },
+                                    "description": "The actual generated content for this candidate, including the role (speaker) and its parts."
+                                },
+                                "finishReason": {
+                                    "type": "string",
+                                    "description": "Indicates why the model stopped generating this candidate (e.g., 'STOP', 'MAX_TOKENS', 'ERROR'). Useful for understanding truncation or completion behavior."
+                                }
+                            },
+                            "description": "A single candidate generated by the model, including its content and completion metadata."
+                        },
+                        "description": "List of generated response candidates from the Gemini model. Each candidate may contain text, images, or other modalities depending on the prompt and configuration."
+                    },
+                    "usageMetadata": {
+                        "type": "object",
+                        "properties": {
+                            "promptTokenCount": {
+                                "type": "integer",
+                                "description": "The total number of tokens consumed by the input prompt (including text and other modalities)."
+                            },
+                            "candidatesTokenCount": {
+                                "type": "integer",
+                                "description": "The total number of tokens used to generate all candidates in the response."
+                            },
+                            "totalTokenCount": {
+                                "type": "integer",
+                                "description": "Combined token count for both the prompt and generated candidates."
+                            },
+                            "trafficType": {
+                                "type": "string",
+                                "description": "Classification of the request traffic type (e.g., 'API', 'CHAT', or other internal categories)."
+                            },
+                            "promptTokensDetails": {
+                                "type": "array",
+                                "items": {
+                                    "required": [
+                                        "modality",
+                                        "tokenCount"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "modality": {
+                                            "type": "string",
+                                            "description": "The modality type (e.g., 'TEXT', 'IMAGE')."
+                                        },
+                                        "tokenCount": {
+                                            "type": "integer",
+                                            "description": "Number of tokens consumed by this modality in the prompt."
+                                        }
+                                    },
+                                    "description": "Token usage details for a single input modality."
+                                },
+                                "description": "Breakdown of token usage for the prompt by modality (e.g., text, image)."
+                            },
+                            "candidatesTokensDetails": {
+                                "type": "array",
+                                "items": {
+                                    "required": [
+                                        "modality",
+                                        "tokenCount"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "modality": {
+                                            "type": "string",
+                                            "description": "The modality type (e.g., 'TEXT', 'IMAGE')."
+                                        },
+                                        "tokenCount": {
+                                            "type": "integer",
+                                            "description": "Number of tokens consumed by this modality in the generated output."
+                                        }
+                                    },
+                                    "description": "Token usage details for a single output modality."
+                                },
+                                "description": "Breakdown of token usage for generated candidates by modality."
+                            }
+                        },
+                        "description": "Detailed information about token usage and traffic classification for this request/response cycle."
+                    },
+                    "modelVersion": {
+                        "type": "string",
+                        "description": "The version identifier of the Gemini model used to generate the response (e.g., 'gemini-2.5-flash-image')."
+                    },
+                    "createTime": {
+                        "type": "string",
+                        "description": "Timestamp when the response was created, typically in ISO 8601 format."
+                    },
+                    "responseId": {
+                        "type": "string",
+                        "description": "Unique identifier for this response, useful for logging, debugging, or retrieving past results."
+                    }
+                },
+                "description": "Represents the full response object returned by Gemini's generative API, including generated candidates, usage statistics, and metadata."
+            },
+            "gemini-image-stream-response-body-sample": {
+                "type": "array",
+                "items": {
+                    "required": [
+                        "candidates",
+                        "usageMetadata",
+                        "modelVersion",
+                        "createTime",
+                        "responseId"
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "candidates": {
+                            "type": "array",
+                            "items": {
+                                "required": [
+                                    "content",
+                                    "finishReason"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                    "content": {
+                                        "type": "object",
+                                        "properties": {
+                                            "role": {
+                                                "type": "string",
+                                                "description": "The role of the entity that produced this content (e.g., 'assistant' for model output, 'user' for user input)."
+                                            },
+                                            "parts": {
+                                                "type": "array",
+                                                "items": {
+                                                    "required": [
+                                                        "inlineData"
+                                                    ],
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "inlineData": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "mimeType": {
+                                                                    "type": "string",
+                                                                    "description": "The MIME type of the inline data (e.g., 'image/png', 'image/jpeg')."
+                                                                },
+                                                                "data": {
+                                                                    "type": "string",
+                                                                    "description": "Base64-encoded binary content representing the generated or processed media."
+                                                                }
+                                                            },
+                                                            "description": "Binary data embedded directly in the response (e.g., base64-encoded image). Used in Gemini's image generation and editing modes."
+                                                        }
+                                                    },
+                                                    "description": "A single content part, which can contain inline data for images or other binary media."
+                                                },
+                                                "description": "The individual content segments for this candidate. Each part can be text or inline data such as an image."
+                                            }
+                                        },
+                                        "description": "The actual generated content for this candidate, including the role (speaker) and its parts."
+                                    },
+                                    "finishReason": {
+                                        "type": "string",
+                                        "description": "Indicates why the model stopped generating this candidate (e.g., 'STOP', 'MAX_TOKENS', 'ERROR'). Useful for understanding truncation or completion behavior."
+                                    }
+                                },
+                                "description": "A single candidate generated by the model, including its content and completion metadata."
+                            },
+                            "description": "List of generated response candidates from the Gemini model. Each candidate may contain text, images, or other modalities depending on the prompt and configuration."
+                        },
+                        "usageMetadata": {
+                            "type": "object",
+                            "properties": {
+                                "promptTokenCount": {
+                                    "type": "integer",
+                                    "description": "The total number of tokens consumed by the input prompt (including text and other modalities)."
+                                },
+                                "candidatesTokenCount": {
+                                    "type": "integer",
+                                    "description": "The total number of tokens used to generate all candidates in the response."
+                                },
+                                "totalTokenCount": {
+                                    "type": "integer",
+                                    "description": "Combined token count for both the prompt and generated candidates."
+                                },
+                                "trafficType": {
+                                    "type": "string",
+                                    "description": "Classification of the request traffic type (e.g., 'API', 'CHAT', or other internal categories)."
+                                },
+                                "promptTokensDetails": {
+                                    "type": "array",
+                                    "items": {
+                                        "required": [
+                                            "modality",
+                                            "tokenCount"
+                                        ],
+                                        "type": "object",
+                                        "properties": {
+                                            "modality": {
+                                                "type": "string",
+                                                "description": "The modality type (e.g., 'TEXT', 'IMAGE')."
+                                            },
+                                            "tokenCount": {
+                                                "type": "integer",
+                                                "description": "Number of tokens consumed by this modality in the prompt."
+                                            }
+                                        },
+                                        "description": "Token usage details for a single input modality."
+                                    },
+                                    "description": "Breakdown of token usage for the prompt by modality (e.g., text, image)."
+                                },
+                                "candidatesTokensDetails": {
+                                    "type": "array",
+                                    "items": {
+                                        "required": [
+                                            "modality",
+                                            "tokenCount"
+                                        ],
+                                        "type": "object",
+                                        "properties": {
+                                            "modality": {
+                                                "type": "string",
+                                                "description": "The modality type (e.g., 'TEXT', 'IMAGE')."
+                                            },
+                                            "tokenCount": {
+                                                "type": "integer",
+                                                "description": "Number of tokens consumed by this modality in the generated output."
+                                            }
+                                        },
+                                        "description": "Token usage details for a single output modality."
+                                    },
+                                    "description": "Breakdown of token usage for generated candidates by modality."
+                                }
+                            },
+                            "description": "Detailed information about token usage and traffic classification for this request/response cycle."
+                        },
+                        "modelVersion": {
+                            "type": "string",
+                            "description": "The version identifier of the Gemini model used to generate the response (e.g., 'gemini-2.5-flash-image')."
+                        },
+                        "createTime": {
+                            "type": "string",
+                            "description": "Timestamp when the response was created, typically in ISO 8601 format."
+                        },
+                        "responseId": {
+                            "type": "string",
+                            "description": "Unique identifier for this response, useful for logging, debugging, or retrieving past results."
+                        }
+                    }
+                },
+                "description": "An array of full response objects returned by Gemini's generative API. Each item contains generated candidates, usage statistics, and metadata for a single response."
+            },
+            "gemini-request-body-sample": {
+                "type": "object",
+                "properties": {
+                    "system_instruction": {
+                        "type": "object",
+                        "properties": {
+                            "parts": {
+                                "type": "array",
+                                "items": {
+                                    "required": [
+                                        "text"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "text": {
+                                            "type": "string",
+                                            "description": "The textual content of the system instruction. Used to set the model's role, style, or high-level objectives."
+                                        }
+                                    },
+                                    "description": "A single system instruction segment, typically containing text."
+                                },
+                                "description": "An ordered list of instruction segments that together define the system context."
+                            }
+                        },
+                        "description": "System-level instructions that guide the Gemini model’s behavior, tone, and constraints for the entire session."
+                    },
+                    "contents": {
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "role",
+                                "parts"
+                            ],
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "type": "string",
+                                    "description": "Indicates the role of the message sender (i.e. 'user', 'model')."
+                                },
+                                "parts": {
+                                    "type": "array",
+                                    "items": {
+                                        "required": [
+                                            "text"
+                                        ],
+                                        "type": "object",
+                                        "properties": {
+                                            "text": {
+                                                "type": "string",
+                                                "description": "The text content of this message part, which can be a prompt, question, or instruction."
+                                            }
+                                        },
+                                        "description": "A single part of a message containing text content."
+                                    },
+                                    "description": "Message parts containing text instructions, prompts, or other content for the model to process."
+                                }
+                            },
+                            "description": "A single conversation message, including the sender role and the text segments that make up the message."
+                        },
+                        "description": "A sequence of conversational messages exchanged between the user and Gemini. Each message contains a role and one or more content parts."
+                    },
+                    "generationConfig": {
+                        "type": "object",
+                        "properties": {
+                            "stopSequences": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "description": "A stop sequence string. When encountered, generation will halt."
+                                },
+                                "description": "List of sequences where the model should stop generating further output. Useful for controlling response termination."
+                            },
+                            "temperature": {
+                                "type": "number",
+                                "description": "Controls the randomness of the output. Higher values (e.g., 0.8) make responses more creative, lower values (e.g., 0.2) make them more focused and deterministic."
+                            },
+                            "topP": {
+                                "type": "number",
+                                "description": "Controls nucleus sampling. The model considers tokens with top cumulative probability `topP` for output. Lower values result in more focused responses."
+                            },
+                            "topK": {
+                                "type": "integer",
+                                "description": "Limits the sampling pool to the top `K` most probable tokens. Higher values increase diversity, lower values increase focus."
+                            },
+                            "thinkingConfig": {
+                                "type": "object",
+                                "properties": {
+                                    "thinkingBudget": {
+                                        "type": "integer",
+                                        "description": "The maximum reasoning budget (in tokens) allocated for the model’s internal 'thinking' phase before producing output. Larger budgets may improve reasoning quality but increase latency."
+                                    }
+                                },
+                                "description": "Configuration for Gemini's 'thinking' or reasoning process before generating a final answer."
+                            }
+                        },
+                        "description": "Configuration settings that control how Gemini generates its responses, including randomness, sampling methods, and reasoning parameters."
+                    }
+                },
+                "description": "Request payload schema for Gemini's generative AI API, defining system instructions, conversation content, and generation configuration options."
+            },
+            "gemini-response-body-sample": {
+                "type": "object",
+                "properties": {
+                    "candidates": {
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "content",
+                                "finishReason",
+                                "avgLogprobs"
+                            ],
+                            "type": "object",
+                            "properties": {
+                                "content": {
+                                    "type": "object",
+                                    "properties": {
+                                        "role": {
+                                            "type": "string",
+                                            "description": "The role of the entity that produced this content (e.g., 'assistant' for model output, 'user' for user input)."
+                                        },
+                                        "parts": {
+                                            "type": "array",
+                                            "items": {
+                                                "required": [
+                                                    "text"
+                                                ],
+                                                "type": "object",
+                                                "properties": {
+                                                    "text": {
+                                                        "type": "string",
+                                                        "description": "The text content generated by the model for this part."
+                                                    }
+                                                },
+                                                "description": "A single content part containing text output."
+                                            },
+                                            "description": "The individual content segments for this candidate. In a text-only generation, each part contains a text string."
+                                        }
+                                    },
+                                    "description": "The actual generated content for this candidate, including the conversational role and text parts."
+                                },
+                                "finishReason": {
+                                    "type": "string",
+                                    "description": "Indicates why the model stopped generating this candidate (e.g., 'STOP' for natural completion, 'MAX_TOKENS' if token limit reached, 'ERROR' if interrupted)."
+                                },
+                                "avgLogprobs": {
+                                    "type": "number",
+                                    "description": "The average log-probability of the generated tokens in this candidate. Higher values indicate more confidence in the output."
+                                }
+                            },
+                            "description": "A single candidate generated by the model, including its content, completion metadata, and probability metrics."
+                        },
+                        "description": "List of generated response candidates from the Gemini model. Each candidate represents a possible output the model considered."
+                    },
+                    "usageMetadata": {
+                        "type": "object",
+                        "properties": {
+                            "promptTokenCount": {
+                                "type": "integer",
+                                "description": "The total number of tokens consumed by the input prompt."
+                            },
+                            "candidatesTokenCount": {
+                                "type": "integer",
+                                "description": "The total number of tokens used to generate all candidates in the response."
+                            },
+                            "totalTokenCount": {
+                                "type": "integer",
+                                "description": "The combined token count for both the prompt and generated candidates."
+                            },
+                            "trafficType": {
+                                "type": "string",
+                                "description": "Classification of the request traffic type (e.g., 'API', 'CHAT', or internal categories)."
+                            },
+                            "promptTokensDetails": {
+                                "type": "array",
+                                "items": {
+                                    "required": [
+                                        "modality",
+                                        "tokenCount"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "modality": {
+                                            "type": "string",
+                                            "description": "The modality type (e.g., 'TEXT', 'IMAGE')."
+                                        },
+                                        "tokenCount": {
+                                            "type": "integer",
+                                            "description": "Number of tokens consumed by this modality in the prompt."
+                                        }
+                                    },
+                                    "description": "Token usage details for a single input modality."
+                                },
+                                "description": "Breakdown of token usage for the prompt by modality (e.g., text, image)."
+                            },
+                            "candidatesTokensDetails": {
+                                "type": "array",
+                                "items": {
+                                    "required": [
+                                        "modality",
+                                        "tokenCount"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "modality": {
+                                            "type": "string",
+                                            "description": "The modality type (e.g., 'TEXT', 'IMAGE')."
+                                        },
+                                        "tokenCount": {
+                                            "type": "integer",
+                                            "description": "Number of tokens consumed by this modality in the generated output."
+                                        }
+                                    },
+                                    "description": "Token usage details for a single output modality."
+                                },
+                                "description": "Breakdown of token usage for generated candidates by modality."
+                            },
+                            "thoughtsTokenCount": {
+                                "type": "integer",
+                                "description": "Number of tokens used for the model’s internal reasoning or 'thinking' phase before producing output."
+                            }
+                        },
+                        "description": "Detailed information about token usage and traffic classification for this request/response cycle."
+                    },
+                    "modelVersion": {
+                        "type": "string",
+                        "description": "The version identifier of the Gemini model used to generate the response (e.g., 'gemini-2.5-pro')."
+                    },
+                    "createTime": {
+                        "type": "string",
+                        "description": "Timestamp when the response was created, typically in ISO 8601 format."
+                    },
+                    "responseId": {
+                        "type": "string",
+                        "description": "Unique identifier for this response, useful for logging, debugging, or retrieving past results."
+                    }
+                },
+                "description": "Represents the full response object returned by the Gemini generative text API, including generated candidates, usage statistics, and metadata."
+            },
+            "gemini-stream-response-body-sample": {
+                "type": "array",
+                "items": {
+                    "required": [
+                        "candidates",
+                        "usageMetadata",
+                        "modelVersion",
+                        "createTime",
+                        "responseId"
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "candidates": {
+                            "type": "array",
+                            "items": {
+                                "required": [
+                                    "content"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                    "content": {
+                                        "type": "object",
+                                        "properties": {
+                                            "role": {
+                                                "type": "string",
+                                                "description": "The role of the entity that produced this content (e.g., 'assistant' for model output, 'user' for user input)."
+                                            },
+                                            "parts": {
+                                                "type": "array",
+                                                "items": {
+                                                    "required": [
+                                                        "text"
+                                                    ],
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "text": {
+                                                            "type": "string",
+                                                            "description": "The text content generated by the model for this part."
+                                                        }
+                                                    },
+                                                    "description": "A single content part containing text output."
+                                                },
+                                                "description": "The individual content segments for this candidate. In a text-only generation, each part contains a text string."
+                                            }
+                                        },
+                                        "description": "The actual generated content for this candidate, including the conversational role and text parts."
+                                    }
+                                },
+                                "description": "A single candidate generated by the model, including its content, completion metadata, and probability metrics."
+                            },
+                            "description": "List of generated response candidates from the Gemini model. Each candidate represents a possible output the model considered."
+                        },
+                        "usageMetadata": {
+                            "type": "object",
+                            "properties": {
+                                "trafficType": {
+                                    "type": "string",
+                                    "description": "Classification of the request traffic type (e.g., 'API', 'CHAT', or internal categories)."
+                                }
+                            },
+                            "description": "Detailed information about token usage and traffic classification for this request/response cycle."
+                        },
+                        "modelVersion": {
+                            "type": "string",
+                            "description": "The version identifier of the Gemini model used to generate the response (e.g., 'gemini-2.5-pro')."
+                        },
+                        "createTime": {
+                            "type": "string",
+                            "description": "Timestamp when the response was created, typically in ISO 8601 format."
+                        },
+                        "responseId": {
+                            "type": "string",
+                            "description": "Unique identifier for this response, useful for logging, debugging, or retrieving past results."
+                        }
+                    }
+                },
+                "description": "An array of full response objects returned by the Gemini generative text API, including generated candidates, usage statistics, and metadata for each response."
+            },
+            "gemini-chat-completions-request-body-sample": {
+                "required": [
+                    "model",
+                    "messages"
+                ],
+                "type": "object",
+                "properties": {
+                    "model": {
+                        "type": "string",
+                        "description": "The identifier of the model that should generate the response.",
+                        "example": "gemini-4-hydrogen"
+                    },
+                    "messages": {
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "role",
+                                "content"
+                            ],
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "type": "string",
+                                    "description": "The role of the message author, such as `user` or `assistant`.",
+                                    "example": "user"
+                                },
+                                "content": {
+                                    "type": "string",
+                                    "description": "The text content of the message.",
+                                    "example": "Hello!"
+                                }
+                            },
+                            "description": "A single message in the conversation."
+                        },
+                        "description": "The conversation so far, as an ordered list of messages."
+                    }
+                },
+                "description": "Request body for a chat completion.",
+                "example": {
+                    "model": "gemini-4-hydrogen",
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": "Hello!"
+                        }
+                    ]
+                }
+            }
+        },
+        "securitySchemes": {
+            "apiKeyHeader": {
+                "type": "apiKey",
+                "name": "api-key",
+                "in": "header"
+            },
+            "apiKeyQuery": {
+                "type": "apiKey",
+                "name": "subscription-key",
+                "in": "query"
+            }
+        }
+    },
+    "security": [
+        {
+            "apiKeyHeader": []
+        },
+        {
+            "apiKeyQuery": []
+        }
+    ]
+}
