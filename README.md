@@ -2,6 +2,8 @@
 
 Ready-to-use configuration files and integration snippets for connecting **HKU GenAI Student API Services** (`api.hku.hk`) to agentic coding IDEs, CLI tools, and direct API clients.
 
+[Open web the API Explorer](https://as-096.github.io/HKU-GenAI-student-genai-services-API-Config-Files/)
+
 > **No guarantee:** This repository and its explorer, examples, snippets, and generated files are provided as-is. They may be incomplete, outdated, or not work with the current API. Models, endpoints, limits, and access can change; check the [HKU developer portal](https://developer.hku.hk) for current information and requirements.
 
 > **Security Notice:** No personal API keys or credentials are intentionally stored in this repository. The VS Code configuration uses the `${apiKey}` placeholder, and API-key values must be entered only in the local VS Code secret prompt or through your client/process environment. Never commit your raw HKU API key.
