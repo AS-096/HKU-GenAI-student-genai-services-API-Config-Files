@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T10:25:46.102Z",
+  "generatedAt": "2026-12-23T14:14:28.096Z",
   "services": [
     {
       "id": "aws-bedrock-qwen-service-api-for-students",
@@ -625,7 +625,7 @@
             {
               "name": "deployment-id",
               "required": true,
-              "description": "Acceptable values: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, o4-mini, gpt-5-nano, gpt-5-mini, gpt-5-chat, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra",
+              "description": "Acceptable values: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, o4-mini, gpt-5-nano, gpt-5-mini, gpt-5-chat, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra, gpt-6.3-astra",
               "enum": [
                 "gpt-4.1-nano",
                 "gpt-4.1-mini",
@@ -638,7 +638,8 @@
                 "gpt-6-luna",
                 "gpt-6.1-terra",
                 "gpt-6.2-sol",
-                "gpt-6.2-astra"
+                "gpt-6.2-astra",
+                "gpt-6.3-astra"
               ],
               "defaultValue": "gpt-6-luna"
             }
@@ -845,6 +846,23 @@
               "inCopilotConfig": true
             },
             {
+              "id": "gpt-6.3-astra",
+              "maxInputTokens": 922000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
               "id": "o4-mini",
               "maxInputTokens": 100000,
               "maxOutputTokens": 100000,
@@ -979,12 +997,14 @@
             {
               "name": "deployment-id",
               "required": true,
-              "description": "Acceptable values: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst",
+              "description": "Acceptable values: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst, gpt-image-2.6-flare, gpt-image-2.6-sunburst",
               "enum": [
                 "gpt-image-1.5",
                 "gpt-image-2",
                 "gpt-image-2.5-flare",
-                "gpt-image-2.5-sunburst"
+                "gpt-image-2.5-sunburst",
+                "gpt-image-2.6-flare",
+                "gpt-image-2.6-sunburst"
               ],
               "defaultValue": "gpt-image-2.5-flare"
             }
@@ -1009,7 +1029,7 @@
               "toolCalling": null,
               "supportsReasoningEffort": null,
               "rateLimit": "2 per minute",
-              "quota": "70/week",
+              "quota": "",
               "inCopilotConfig": false
             },
             {
@@ -1020,7 +1040,7 @@
               "toolCalling": null,
               "supportsReasoningEffort": null,
               "rateLimit": "2 per minute",
-              "quota": "70/week",
+              "quota": "",
               "inCopilotConfig": false
             },
             {
@@ -1031,7 +1051,7 @@
               "toolCalling": null,
               "supportsReasoningEffort": null,
               "rateLimit": "2 per minute",
-              "quota": "70/week",
+              "quota": "",
               "inCopilotConfig": false
             },
             {
@@ -1042,7 +1062,29 @@
               "toolCalling": null,
               "supportsReasoningEffort": null,
               "rateLimit": "2 per minute",
-              "quota": "70/week",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gpt-image-2.6-flare",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "2 per minute",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gpt-image-2.6-sunburst",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "2 per minute",
+              "quota": "",
               "inCopilotConfig": false
             }
           ],
@@ -1315,6 +1357,23 @@
               "inCopilotConfig": true
             },
             {
+              "id": "gpt-6.3-astra",
+              "maxInputTokens": 922000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
               "id": "gpt-5.3-codex",
               "maxInputTokens": 272000,
               "maxOutputTokens": 128000,
@@ -1361,7 +1420,7 @@
               "name": "model",
               "type": "string",
               "required": true,
-              "description": "Acceptable values: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.3-codex, gpt-5.4",
+              "description": "Acceptable values: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.3-codex, gpt-5.4, gpt-6.3-astra",
               "enum": null
             },
             {
@@ -1384,12 +1443,14 @@
             {
               "name": "deployment-id",
               "required": true,
-              "description": "Acceptable values: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst",
+              "description": "Acceptable values: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst, gpt-image-2.6-flare, gpt-image-2.6-sunburst",
               "enum": [
                 "gpt-image-1.5",
                 "gpt-image-2",
                 "gpt-image-2.5-flare",
-                "gpt-image-2.5-sunburst"
+                "gpt-image-2.5-sunburst",
+                "gpt-image-2.6-flare",
+                "gpt-image-2.6-sunburst"
               ],
               "defaultValue": "gpt-image-2.5-flare"
             }
@@ -1414,7 +1475,7 @@
               "toolCalling": null,
               "supportsReasoningEffort": null,
               "rateLimit": "2 per minute",
-              "quota": "70/week",
+              "quota": "",
               "inCopilotConfig": false
             },
             {
@@ -1425,7 +1486,7 @@
               "toolCalling": null,
               "supportsReasoningEffort": null,
               "rateLimit": "2 per minute",
-              "quota": "70/week",
+              "quota": "",
               "inCopilotConfig": false
             },
             {
@@ -1436,7 +1497,7 @@
               "toolCalling": null,
               "supportsReasoningEffort": null,
               "rateLimit": "2 per minute",
-              "quota": "70/week",
+              "quota": "",
               "inCopilotConfig": false
             },
             {
@@ -1447,7 +1508,29 @@
               "toolCalling": null,
               "supportsReasoningEffort": null,
               "rateLimit": "2 per minute",
-              "quota": "70/week",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gpt-image-2.6-flare",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "2 per minute",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gpt-image-2.6-sunburst",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "2 per minute",
+              "quota": "",
               "inCopilotConfig": false
             }
           ],
@@ -1522,6 +1605,280 @@
               "type": "integer",
               "required": false,
               "description": "Compression level for the output image. Higher values generally produce smaller files.",
+              "enum": null
+            }
+          ]
+        },
+        {
+          "id": "azure-openai-service-api-students--post--v1-chat-completions",
+          "summary": "Chat completions (V1)",
+          "description": "Creates a chat completion using the model specified in the request body.",
+          "method": "POST",
+          "path": "/v1/chat/completions",
+          "modelPlacement": "body",
+          "pathParams": [],
+          "queryParams": [],
+          "models": [
+            {
+              "id": "gpt-4.1-nano",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 32768,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-4.1-mini",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 32768,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-4.1",
+              "maxInputTokens": 1000000,
+              "maxOutputTokens": 32768,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "o4-mini",
+              "maxInputTokens": 100000,
+              "maxOutputTokens": 100000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5-nano",
+              "maxInputTokens": 272000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5-mini",
+              "maxInputTokens": 272000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5.1",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5.4",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-5.5",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6-luna",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6.1-terra",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6.2-sol",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6.2-astra",
+              "maxInputTokens": 920000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gpt-6.3-astra",
+              "maxInputTokens": 922000,
+              "maxOutputTokens": 128000,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "rateLimit": "60 per minute",
+              "quota": "",
+              "inCopilotConfig": true
+            }
+          ],
+          "requestExample": {
+            "model": "gpt-4.1-nano",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Hello!"
+              }
+            ]
+          },
+          "responseExample": {
+            "id": "string",
+            "object": "string",
+            "created": 0,
+            "model": "string",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "string",
+                  "content": "string"
+                },
+                "finish_reason": "string"
+              }
+            ]
+          },
+          "schemaFields": [
+            {
+              "name": "model",
+              "type": "string",
+              "required": true,
+              "description": "The model to use for chat completion.",
+              "enum": null
+            },
+            {
+              "name": "messages",
+              "type": "array",
+              "required": true,
+              "description": "",
               "enum": null
             }
           ]
@@ -1643,30 +2000,13 @@
         {
           "id": "gemini-service-api-students--post--chat-completions",
           "summary": "Chat Completions",
-          "description": "",
+          "description": "Chat Completions",
           "method": "POST",
           "path": "/chat/completions",
           "modelPlacement": "body",
           "pathParams": [],
           "queryParams": [],
           "models": [
-            {
-              "id": "gemini-2.5-flash",
-              "maxInputTokens": 1000000,
-              "maxOutputTokens": 65536,
-              "vision": true,
-              "toolCalling": true,
-              "supportsReasoningEffort": [
-                "none",
-                "minimal",
-                "low",
-                "medium",
-                "high"
-              ],
-              "rateLimit": "60",
-              "quota": "",
-              "inCopilotConfig": true
-            },
             {
               "id": "gemini-3-flash-preview",
               "maxInputTokens": 1000000,
@@ -1732,6 +2072,34 @@
             {
               "id": "gemini-4-hydrogen",
               "maxInputTokens": 1000000,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-4-neon",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-helium",
+              "maxInputTokens": 983040,
               "maxOutputTokens": 65536,
               "vision": true,
               "toolCalling": true,
@@ -1785,38 +2153,26 @@
             {
               "name": "deployment-id",
               "required": true,
-              "description": "Acceptable values: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image",
+              "description": "Acceptable values: gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-helium, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image, gemini-nano-banana-2.1, gemini-nano-banana-3",
               "enum": [
-                "gemini-2.5-flash",
                 "gemini-3-flash-preview",
                 "gemini-3.1-pro-preview",
                 "gemini-3.5-flash",
+                "gemini-4-carbon",
+                "gemini-4-hydrogen",
+                "gemini-4-neon",
+                "gemini-helium",
                 "gemini-2.5-flash-image",
                 "gemini-3.1-flash-image",
-                "gemini-3-pro-image"
+                "gemini-3-pro-image",
+                "gemini-nano-banana-2.1",
+                "gemini-nano-banana-3"
               ],
-              "defaultValue": "gemini-2.5-flash"
+              "defaultValue": "gemini-3-flash-preview"
             }
           ],
           "queryParams": [],
           "models": [
-            {
-              "id": "gemini-2.5-flash",
-              "maxInputTokens": 1000000,
-              "maxOutputTokens": 65536,
-              "vision": true,
-              "toolCalling": true,
-              "supportsReasoningEffort": [
-                "none",
-                "minimal",
-                "low",
-                "medium",
-                "high"
-              ],
-              "rateLimit": "60",
-              "quota": "",
-              "inCopilotConfig": true
-            },
             {
               "id": "gemini-3-flash-preview",
               "maxInputTokens": 1000000,
@@ -1864,39 +2220,6 @@
               "inCopilotConfig": true
             },
             {
-              "id": "gemini-2.5-flash-image",
-              "maxInputTokens": null,
-              "maxOutputTokens": null,
-              "vision": null,
-              "toolCalling": null,
-              "supportsReasoningEffort": null,
-              "rateLimit": "1",
-              "quota": "70/week",
-              "inCopilotConfig": false
-            },
-            {
-              "id": "gemini-3.1-flash-image",
-              "maxInputTokens": null,
-              "maxOutputTokens": null,
-              "vision": null,
-              "toolCalling": null,
-              "supportsReasoningEffort": null,
-              "rateLimit": "1",
-              "quota": "35/week",
-              "inCopilotConfig": false
-            },
-            {
-              "id": "gemini-3-pro-image",
-              "maxInputTokens": null,
-              "maxOutputTokens": null,
-              "vision": null,
-              "toolCalling": null,
-              "supportsReasoningEffort": null,
-              "rateLimit": "1",
-              "quota": "15/week",
-              "inCopilotConfig": false
-            },
-            {
               "id": "gemini-4-carbon",
               "maxInputTokens": 1000000,
               "maxOutputTokens": 65536,
@@ -1930,6 +2253,67 @@
               "inCopilotConfig": true
             },
             {
+              "id": "gemini-4-neon",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-helium",
+              "maxInputTokens": 983040,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-2.5-flash-image",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-3.1-flash-image",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-3-pro-image",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
               "id": "gemini-nano-banana-2.1",
               "maxInputTokens": null,
               "maxOutputTokens": null,
@@ -1937,7 +2321,18 @@
               "toolCalling": null,
               "supportsReasoningEffort": null,
               "rateLimit": "1",
-              "quota": "35/week",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-nano-banana-3",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "",
               "inCopilotConfig": false
             }
           ],
@@ -2064,38 +2459,26 @@
             {
               "name": "deployment-id",
               "required": true,
-              "description": "Acceptable values: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image",
+              "description": "Acceptable values: gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-helium, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image, gemini-nano-banana-2.1, gemini-nano-banana-3",
               "enum": [
-                "gemini-2.5-flash",
                 "gemini-3-flash-preview",
                 "gemini-3.1-pro-preview",
                 "gemini-3.5-flash",
+                "gemini-4-carbon",
+                "gemini-4-hydrogen",
+                "gemini-4-neon",
+                "gemini-helium",
                 "gemini-2.5-flash-image",
                 "gemini-3.1-flash-image",
-                "gemini-3-pro-image"
+                "gemini-3-pro-image",
+                "gemini-nano-banana-2.1",
+                "gemini-nano-banana-3"
               ],
-              "defaultValue": "gemini-2.5-flash"
+              "defaultValue": "gemini-3-flash-preview"
             }
           ],
           "queryParams": [],
           "models": [
-            {
-              "id": "gemini-2.5-flash",
-              "maxInputTokens": 1000000,
-              "maxOutputTokens": 65536,
-              "vision": true,
-              "toolCalling": true,
-              "supportsReasoningEffort": [
-                "none",
-                "minimal",
-                "low",
-                "medium",
-                "high"
-              ],
-              "rateLimit": "60",
-              "quota": "",
-              "inCopilotConfig": true
-            },
             {
               "id": "gemini-3-flash-preview",
               "maxInputTokens": 1000000,
@@ -2143,39 +2526,6 @@
               "inCopilotConfig": true
             },
             {
-              "id": "gemini-2.5-flash-image",
-              "maxInputTokens": null,
-              "maxOutputTokens": null,
-              "vision": null,
-              "toolCalling": null,
-              "supportsReasoningEffort": null,
-              "rateLimit": "1",
-              "quota": "70/week",
-              "inCopilotConfig": false
-            },
-            {
-              "id": "gemini-3.1-flash-image",
-              "maxInputTokens": null,
-              "maxOutputTokens": null,
-              "vision": null,
-              "toolCalling": null,
-              "supportsReasoningEffort": null,
-              "rateLimit": "1",
-              "quota": "35/week",
-              "inCopilotConfig": false
-            },
-            {
-              "id": "gemini-3-pro-image",
-              "maxInputTokens": null,
-              "maxOutputTokens": null,
-              "vision": null,
-              "toolCalling": null,
-              "supportsReasoningEffort": null,
-              "rateLimit": "1",
-              "quota": "15/week",
-              "inCopilotConfig": false
-            },
-            {
               "id": "gemini-4-carbon",
               "maxInputTokens": 1000000,
               "maxOutputTokens": 65536,
@@ -2209,6 +2559,67 @@
               "inCopilotConfig": true
             },
             {
+              "id": "gemini-4-neon",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-helium",
+              "maxInputTokens": 983040,
+              "maxOutputTokens": 65536,
+              "vision": true,
+              "toolCalling": true,
+              "supportsReasoningEffort": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ],
+              "rateLimit": "60",
+              "quota": "",
+              "inCopilotConfig": true
+            },
+            {
+              "id": "gemini-2.5-flash-image",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-3.1-flash-image",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-3-pro-image",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
               "id": "gemini-nano-banana-2.1",
               "maxInputTokens": null,
               "maxOutputTokens": null,
@@ -2216,7 +2627,18 @@
               "toolCalling": null,
               "supportsReasoningEffort": null,
               "rateLimit": "1",
-              "quota": "35/week",
+              "quota": "",
+              "inCopilotConfig": false
+            },
+            {
+              "id": "gemini-nano-banana-3",
+              "maxInputTokens": null,
+              "maxOutputTokens": null,
+              "vision": null,
+              "toolCalling": null,
+              "supportsReasoningEffort": null,
+              "rateLimit": "1",
+              "quota": "",
               "inCopilotConfig": false
             }
           ],
@@ -2560,7 +2982,7 @@
       "name": "chatLanguageModels.json",
       "category": "VS Code Copilot Config",
       "path": "./downloads/vscode-copilot/chatLanguageModels.json",
-      "sizeBytes": 13870
+      "sizeBytes": 14803
     },
     {
       "name": "AWS Bedrock Qwen Service API (for Students).json",
@@ -2572,7 +2994,7 @@
       "name": "Azure OpenAI Service API (Students).json",
       "category": "OpenAPI 3 Reference",
       "path": "./downloads/OpenAPI3-reference/Azure OpenAI Service API (Students).json",
-      "sizeBytes": 71350
+      "sizeBytes": 76440
     },
     {
       "name": "Gemini Enterprise Agent Platform GLM Service API (Students).json",
@@ -2584,7 +3006,7 @@
       "name": "Gemini Service API (Students).json",
       "category": "OpenAPI 3 Reference",
       "path": "./downloads/OpenAPI3-reference/Gemini Service API (Students).json",
-      "sizeBytes": 69907
+      "sizeBytes": 70462
     },
     {
       "name": "Microsoft Foundry DeepSeek Service API (Students).json",
@@ -2596,7 +3018,7 @@
       "name": ".env.example",
       "category": "VS Code REST Client",
       "path": "./downloads/direct-clients/.env.example",
-      "sizeBytes": 1953
+      "sizeBytes": 2362
     },
     {
       "name": "bruno/aws-bedrock-qwen-service-api-for-students/01-Converse.bru",
@@ -2653,10 +3075,16 @@
       "sizeBytes": 516
     },
     {
+      "name": "bruno/azure-openai-service-api-students/06-Chat-completions-V1.bru",
+      "category": "Bruno Requests",
+      "path": "./downloads/direct-clients/bruno/azure-openai-service-api-students/06-Chat-completions-V1.bru",
+      "sizeBytes": 347
+    },
+    {
       "name": "bruno/azure-openai-service-api-students/environments/local.bru",
       "category": "Bruno Requests",
       "path": "./downloads/direct-clients/bruno/azure-openai-service-api-students/environments/local.bru",
-      "sizeBytes": 324
+      "sizeBytes": 367
     },
     {
       "name": "bruno/gemini-enterprise-agent-platform-glm-service-api-students/01-Chat-Completions.bru",
@@ -2692,7 +3120,7 @@
       "name": "bruno/gemini-service-api-students/environments/local.bru",
       "category": "Bruno Requests",
       "path": "./downloads/direct-clients/bruno/gemini-service-api-students/environments/local.bru",
-      "sizeBytes": 243
+      "sizeBytes": 255
     },
     {
       "name": "bruno/microsoft-foundry-deepseek-service-api-students/01-Chat-Completions.bru",
@@ -2722,7 +3150,7 @@
       "name": "openapi3/azure-openai-service-api-students.json",
       "category": "Modified OpenAPI 3",
       "path": "./downloads/direct-clients/openapi3/azure-openai-service-api-students.json",
-      "sizeBytes": 44960
+      "sizeBytes": 48471
     },
     {
       "name": "openapi3/gemini-enterprise-agent-platform-glm-service-api-students.json",
@@ -2734,7 +3162,7 @@
       "name": "openapi3/gemini-service-api-students.json",
       "category": "Modified OpenAPI 3",
       "path": "./downloads/direct-clients/openapi3/gemini-service-api-students.json",
-      "sizeBytes": 49809
+      "sizeBytes": 50420
     },
     {
       "name": "openapi3/microsoft-foundry-deepseek-service-api-students.json",
@@ -2752,7 +3180,7 @@
       "name": "postman/azure-openai-service-api-students.postman.json",
       "category": "Postman Collections",
       "path": "./downloads/direct-clients/postman/azure-openai-service-api-students.postman.json",
-      "sizeBytes": 7760
+      "sizeBytes": 9356
     },
     {
       "name": "postman/gemini-enterprise-agent-platform-glm-service-api-students.postman.json",
@@ -2764,7 +3192,7 @@
       "name": "postman/gemini-service-api-students.postman.json",
       "category": "Postman Collections",
       "path": "./downloads/direct-clients/postman/gemini-service-api-students.postman.json",
-      "sizeBytes": 5796
+      "sizeBytes": 5888
     },
     {
       "name": "postman/microsoft-foundry-deepseek-service-api-students.postman.json",
@@ -2782,7 +3210,7 @@
       "name": "vscode-rest-client/azure-openai-service-api-(students).http",
       "category": "VS Code REST Client",
       "path": "./downloads/direct-clients/vscode-rest-client/azure-openai-service-api-(students).http",
-      "sizeBytes": 1848
+      "sizeBytes": 2182
     },
     {
       "name": "vscode-rest-client/gemini-enterprise-agent-platform-glm-service-api-(students).http",

@@ -26,25 +26,31 @@
       "key": "deployment_id_chat_completions",
       "value": "gpt-6-luna",
       "type": "string",
-      "description": "Choose one of: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra, o4-mini"
+      "description": "Choose one of: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra, gpt-6.3-astra, o4-mini"
     },
     {
       "key": "deployment_id_image_generations",
       "value": "gpt-image-2.5-flare",
       "type": "string",
-      "description": "Choose one of: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst"
+      "description": "Choose one of: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst, gpt-image-2.6-flare, gpt-image-2.6-sunburst"
     },
     {
       "key": "model_responses",
       "value": "gpt-4.1-nano",
       "type": "string",
-      "description": "Choose one of: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, o4-mini, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra, gpt-5.3-codex"
+      "description": "Choose one of: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, o4-mini, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra, gpt-6.3-astra, gpt-5.3-codex"
     },
     {
       "key": "deployment_id_image_edits",
       "value": "gpt-image-2.5-flare",
       "type": "string",
-      "description": "Choose one of: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst"
+      "description": "Choose one of: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst, gpt-image-2.6-flare, gpt-image-2.6-sunburst"
+    },
+    {
+      "key": "model_chat_completions_v1",
+      "value": "gpt-4.1-nano",
+      "type": "string",
+      "description": "Choose one of: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, o4-mini, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra, gpt-6.3-astra"
     }
   ],
   "item": [
@@ -260,6 +266,50 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"image\": {\n    \"data\": \"<base64-image-data>\",\n    \"contentType\": \"image/png\",\n    \"fileName\": \"input.png\"\n  },\n  \"prompt\": \"Remove the object in the center\",\n  \"size\": \"1024x1024\",\n  \"quality\": \"high\",\n  \"n\": 1,\n  \"output_format\": \"png\",\n  \"output_compression\": 100\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Chat completions (V1)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/chat/completions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "chat",
+            "completions"
+          ]
+        },
+        "description": "Creates a chat completion using the model specified in the request body.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{model_chat_completions_v1}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Hello!\"\n    }\n  ]\n}",
           "options": {
             "raw": {
               "language": "json"

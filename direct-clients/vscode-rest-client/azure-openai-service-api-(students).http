@@ -74,3 +74,20 @@ Content-Type: application/json
   "output_compression": 100
 }
 
+
+### Chat completions (V1)
+POST https://api.hku.hk/openai/student/v1/chat/completions
+api-key: {{$dotenv HKU_API_KEY}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "model": "{{$dotenv HKU_MODEL_CHAT_COMPLETIONS_V1}}",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hello!"
+    }
+  ]
+}
+

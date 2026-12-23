@@ -2,7 +2,7 @@
     "openapi": "3.0.1",
     "info": {
         "title": "Azure OpenAI Service API (Students)",
-        "description": "Azure OpenAI APIs for completions and search. \nA Jupyter notebook to test the API using the Python openai library at <a href=\"https://hkuesd.hku.hk/itsforms/openai/api-gateway-test.ipynb\">https://hkuesd.hku.hk/itsforms/openai/api-gateway-test.ipynb</a>.\n<h2>Rate Limits by API and Model</h2>\n<table>\n    <tr>\n        <td style=\"border:1px solid;\"><b>API / operation</b></td>\n        <td style=\"border:1px solid;\"><b>Model</b></td>\n        <td style=\"border:1px solid;\"><b>Rate limit</b></td>\n        <td style=\"border:1px solid;\"><b>Daily/Weekly Quota</b></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\">Chat Completions/Responses</td>\n        <td style=\"border:1px solid;\">gpt-4.1-nano</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-4.1-mini</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-4.1</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">o4-mini</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-5-nano</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-5-mini</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-5.1</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-5.4</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-5.5</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-6-luna</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-6.1-terra</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-6.2-sol</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-6.2-astra</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\">Responses</td>\n        <td style=\"border:1px solid;\">gpt-5.3-codex</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\">Embeddings</td>\n        <td style=\"border:1px solid;\">text-embedding-ada-002</td>\n        <td style=\"border:1px solid;\">20 per 5 minutes</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">text-embedding-3-small</td>\n        <td style=\"border:1px solid;\">20 per 5 minutes</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">text-embedding-3-large</td>\n        <td style=\"border:1px solid;\">20 per 5 minutes</td>\n        <td style=\"border:1px solid;\"></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\">Image Generations/Edits</td>\n        <td style=\"border:1px solid;\">gpt-image-1.5</td>\n        <td style=\"border:1px solid;\">2 per minute</td>\n        <td style=\"border:1px solid;\">70/week</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-image-2</td>\n        <td style=\"border:1px solid;\">2 per minute</td>\n        <td style=\"border:1px solid;\">70/week</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-image-2.5-flare</td>\n        <td style=\"border:1px solid;\">2 per minute</td>\n        <td style=\"border:1px solid;\">70/week</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-image-2.5-sunburst</td>\n        <td style=\"border:1px solid;\">2 per minute</td>\n        <td style=\"border:1px solid;\">70/week</td>\n    </tr>\n</table>\n<p>AI Credits apply across HKU GenAI App and Developer Portal. For top-up, data privacy, and other information, please refer to the <a href=\"https://its.hku.hk/services/ai-as-a-service/hku-genai/\">HKU GenAI Tools</a> page.</p>\n<p>Agentic AI coding documentation for GitHub Copilot, ChatGPT (Codex), and Cursor is available at <a href=\"https://genai.hku.hk/agentic-ai\">https://genai.hku.hk/agentic-ai</a>.</p>",
+        "description": "Azure OpenAI APIs for completions and search. \nA Jupyter notebook to test the API using the Python openai library at <a href=\"https://hkuesd.hku.hk/itsforms/openai/api-gateway-test.ipynb\">https://hkuesd.hku.hk/itsforms/openai/api-gateway-test.ipynb</a>.\n<h2>Rate Limits by API and Model</h2>\n<table>\n    <tr>\n        <td style=\"border:1px solid;\"><b>API / operation</b></td>\n        <td style=\"border:1px solid;\"><b>Model</b></td>\n        <td style=\"border:1px solid;\"><b>Rate limit</b></td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\">Chat Completions/Responses</td>\n        <td style=\"border:1px solid;\">gpt-4.1-nano</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-4.1-mini</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-4.1</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">o4-mini</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-5-nano</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-5-mini</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-5.1</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-5.4</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-5.5</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-6-luna</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-6.1-terra</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-6.2-sol</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-6.2-astra</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-6.3-astra</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\">Responses</td>\n        <td style=\"border:1px solid;\">gpt-5.3-codex</td>\n        <td style=\"border:1px solid;\">60 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\">Embeddings</td>\n        <td style=\"border:1px solid;\">text-embedding-ada-002</td>\n        <td style=\"border:1px solid;\">20 per 5 minutes</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">text-embedding-3-small</td>\n        <td style=\"border:1px solid;\">20 per 5 minutes</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">text-embedding-3-large</td>\n        <td style=\"border:1px solid;\">20 per 5 minutes</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\">Image Generations/Edits</td>\n        <td style=\"border:1px solid;\">gpt-image-1.5</td>\n        <td style=\"border:1px solid;\">2 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-image-2</td>\n        <td style=\"border:1px solid;\">2 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-image-2.5-flare</td>\n        <td style=\"border:1px solid;\">2 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-image-2.5-sunburst</td>\n        <td style=\"border:1px solid;\">2 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-image-2.6-flare</td>\n        <td style=\"border:1px solid;\">2 per minute</td>\n    </tr>\n    <tr>\n        <td style=\"border:1px solid;\"></td>\n        <td style=\"border:1px solid;\">gpt-image-2.6-sunburst</td>\n        <td style=\"border:1px solid;\">2 per minute</td>\n    </tr>\n</table>\n<p>AI Credits apply across HKU GenAI App and Developer Portal. For top-up, data privacy, and other information, please refer to the <a href=\"https://its.hku.hk/services/ai-as-a-service/hku-genai/\">HKU GenAI Tools</a> page.</p>\n<p>Agentic AI coding documentation for GitHub Copilot and ChatGPT (Codex) is available at <a href=\"https://genai.hku.hk/agentic-ai\">https://genai.hku.hk/agentic-ai</a>.</p>",
         "version": "1.0"
     },
     "servers": [
@@ -194,7 +194,7 @@
                     {
                         "name": "deployment-id",
                         "in": "path",
-                        "description": "Acceptable values: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, o4-mini, gpt-5-nano, gpt-5-mini, gpt-5-chat, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra",
+                        "description": "Acceptable values: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, o4-mini, gpt-5-nano, gpt-5-mini, gpt-5-chat, gpt-5.1, gpt-5.4, gpt-5.5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.2-astra, gpt-6.3-astra",
                         "required": true,
                         "schema": {
                             "enum": [
@@ -209,7 +209,8 @@
                                 "gpt-6-luna",
                                 "gpt-6.1-terra",
                                 "gpt-6.2-sol",
-                                "gpt-6.2-astra"
+                                "gpt-6.2-astra",
+                                "gpt-6.3-astra"
                             ],
                             "type": "string",
                             "description": "Deployment id of the model which was deployed.",
@@ -486,14 +487,16 @@
                     {
                         "name": "deployment-id",
                         "in": "path",
-                        "description": "Acceptable values: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst",
+                        "description": "Acceptable values: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst, gpt-image-2.6-flare, gpt-image-2.6-sunburst",
                         "required": true,
                         "schema": {
                             "enum": [
                                 "gpt-image-1.5",
                                 "gpt-image-2",
                                 "gpt-image-2.5-flare",
-                                "gpt-image-2.5-sunburst"
+                                "gpt-image-2.5-sunburst",
+                                "gpt-image-2.6-flare",
+                                "gpt-image-2.6-sunburst"
                             ],
                             "type": "string",
                             "description": "Deployment id of the model which was deployed.",
@@ -707,14 +710,16 @@
                     {
                         "name": "deployment-id",
                         "in": "path",
-                        "description": "Acceptable values: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst",
+                        "description": "Acceptable values: gpt-image-1.5, gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst, gpt-image-2.6-flare, gpt-image-2.6-sunburst",
                         "required": true,
                         "schema": {
                             "enum": [
                                 "gpt-image-1.5",
                                 "gpt-image-2",
                                 "gpt-image-2.5-flare",
-                                "gpt-image-2.5-sunburst"
+                                "gpt-image-2.5-sunburst",
+                                "gpt-image-2.6-flare",
+                                "gpt-image-2.6-sunburst"
                             ],
                             "type": "string",
                             "default": "gpt-image-2.5-flare"
@@ -759,6 +764,135 @@
                 "responses": {
                     "200": {
                         "description": ""
+                    }
+                }
+            }
+        },
+        "/v1/chat/completions": {
+            "post": {
+                "summary": "Chat completions (V1)",
+                "description": "Creates a chat completion using the model specified in the request body.",
+                "operationId": "ChatCompletions_CreateV1",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "model",
+                                    "messages"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                    "model": {
+                                        "type": "string",
+                                        "description": "The model to use for chat completion."
+                                    },
+                                    "messages": {
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                            "required": [
+                                                "role",
+                                                "content"
+                                            ],
+                                            "type": "object",
+                                            "properties": {
+                                                "role": {
+                                                    "type": "string"
+                                                },
+                                                "content": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "example": {
+                                "model": "gpt-4.1-nano",
+                                "messages": [
+                                    {
+                                        "role": "user",
+                                        "content": "Hello!"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "required": [
+                                        "id",
+                                        "object",
+                                        "created",
+                                        "model",
+                                        "choices"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "object": {
+                                            "type": "string"
+                                        },
+                                        "created": {
+                                            "type": "integer",
+                                            "format": "unixtime"
+                                        },
+                                        "model": {
+                                            "type": "string"
+                                        },
+                                        "choices": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "index": {
+                                                        "type": "integer"
+                                                    },
+                                                    "message": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "role": {
+                                                                "type": "string"
+                                                            },
+                                                            "content": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    },
+                                                    "finish_reason": {
+                                                        "type": "string"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "id": "string",
+                                    "object": "string",
+                                    "created": 0,
+                                    "model": "string",
+                                    "choices": [
+                                        {
+                                            "index": 0,
+                                            "message": {
+                                                "role": "string",
+                                                "content": "string"
+                                            },
+                                            "finish_reason": "string"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -978,7 +1112,7 @@
                 "properties": {
                     "model": {
                         "type": "string",
-                        "description": "Acceptable values: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.3-codex, gpt-5.4"
+                        "description": "Acceptable values: gpt-4.1-nano, gpt-4.1-mini, gpt-4.1, gpt-5-nano, gpt-5-mini, gpt-5.1, gpt-5.3-codex, gpt-5.4, gpt-6.3-astra"
                     },
                     "input": {
                         "type": "string",
@@ -1006,13 +1140,7 @@
                                 "data": {
                                     "type": "string",
                                     "description": "Base64-encoded image data. A data URI prefix such as data:image/png;base64, is also accepted.",
-                                    "unrecognizedKeywords": {
-                                        "unrecognizedKeywords": {
-                                            "unrecognizedKeywords": {
-                                                "contentEncoding": "base64"
-                                            }
-                                        }
-                                    }
+                                    "format": "byte"
                                 },
                                 "contentType": {
                                     "enum": [
@@ -1167,13 +1295,7 @@
                                 "data": {
                                     "type": "string",
                                     "description": "Base64-encoded PNG or JPEG image data. A data URI prefix is also accepted.",
-                                    "unrecognizedKeywords": {
-                                        "unrecognizedKeywords": {
-                                            "unrecognizedKeywords": {
-                                                "contentEncoding": "base64"
-                                            }
-                                        }
-                                    }
+                                    "format": "byte"
                                 },
                                 "contentType": {
                                     "enum": [
@@ -1201,24 +1323,14 @@
                             "data": {
                                 "type": "string",
                                 "description": "Base64-encoded PNG mask data. A data URI prefix is also accepted.",
-                                "unrecognizedKeywords": {
-                                    "unrecognizedKeywords": {
-                                        "unrecognizedKeywords": {
-                                            "contentEncoding": "base64"
-                                        }
-                                    }
-                                }
+                                "format": "byte"
                             },
                             "contentType": {
+                                "enum": [
+                                    "image/png"
+                                ],
                                 "type": "string",
-                                "description": "The mask MIME type. Must be image/png.",
-                                "unrecognizedKeywords": {
-                                    "unrecognizedKeywords": {
-                                        "unrecognizedKeywords": {
-                                            "const": "image/png"
-                                        }
-                                    }
-                                }
+                                "description": "The mask MIME type. Must be image/png."
                             },
                             "fileName": {
                                 "type": "string",

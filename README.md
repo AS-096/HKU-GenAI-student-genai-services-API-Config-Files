@@ -144,6 +144,7 @@ Token limits (`Max Input` / `Max Output`), `Vision`, `Tool Calling`, and `Reason
 
 | Model ID | Max Input | Max Output | Vision | Tools | Reasoning Effort | Rate Limit |
 | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
+| `gpt-6.3-astra` | 922,000 | 128,000 | Yes | Yes | `low`, `medium`, `high`, `xhigh`, `max` (default: `high`) | 60 / min |
 | `gpt-6.2-astra` | 920,000 | 128,000 | Yes | Yes | `low`, `medium`, `high`, `xhigh`, `max` | 60 / min |
 | `gpt-6.2-sol` | 920,000 | 128,000 | Yes | Yes | `low`, `medium`, `high`, `xhigh`, `max` | 60 / min |
 | `gpt-6.1-terra` | 920,000 | 128,000 | Yes | Yes | `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` | 60 / min |
@@ -173,6 +174,7 @@ Token limits (`Max Input` / `Max Output`), `Vision`, `Tool Calling`, and `Reason
 
 | Model ID | Max Input | Max Output | Vision | Tools | Reasoning Effort | Rate Limit |
 | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
+| `gemini-helium` | 983,040 | 65,536 | Yes | Yes | `minimal`, `low`, `medium`, `high`, `xhigh` | 60 / min |
 | `gemini-4-hydrogen` | 1,000,000 | 65,536 | Yes | Yes | `minimal`, `low`, `medium`, `high`, `xhigh` | 60 / min |
 | `gemini-4-carbon` | 1,000,000 | 65,536 | Yes | Yes | `minimal`, `low`, `medium`, `high` | 60 / min |
 | `gemini-3.5-flash` | 1,000,000 | 65,536 | Yes | Yes | `minimal`, `low`, `medium`, `high` | 60 / min |
@@ -207,9 +209,9 @@ These models are documented in the OpenAPI references for direct API calls and a
 | Capability | Model IDs | Endpoint | Rate Limit | Quota |
 | :--- | :--- | :--- | :--- | :--- |
 | **Text Embeddings** | `text-embedding-ada-002`, `text-embedding-3-small`, `text-embedding-3-large` | `POST https://api.hku.hk/openai/student/deployments/{deployment-id}/embeddings` | 20 / 5 min | — |
-| **Image Generation & Editing (OpenAI)** | `gpt-image-1.5`, `gpt-image-2`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst` | `POST https://api.hku.hk/openai/student/{deployment-id}/images/generations`<br>`POST https://api.hku.hk/openai/student/{deployment-id}/images/edits` | 2 / min | 70 / week |
+| **Image Generation & Editing (OpenAI)** | `gpt-image-1.5`, `gpt-image-2`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst` | `POST https://api.hku.hk/openai/student/{deployment-id}/images/generations`<br>`POST https://api.hku.hk/openai/student/{deployment-id}/images/edits` | 2 / min | 70 / week |
 | **Image Generation (Gemini)** | `gemini-2.5-flash-image` | `POST https://api.hku.hk/gemini/student/{deployment-id}:generateContent` | 1 / min | 70 / week |
-| **Image Generation (Gemini)** | `gemini-3.1-flash-image`, `gemini-nano-banana-2.1` | `POST https://api.hku.hk/gemini/student/{deployment-id}:generateContent` | 1 / min | 35 / week |
+| **Image Generation (Gemini)** | `gemini-3.1-flash-image`, `gemini-nano-banana-2.1`, `gemini-nano-banana-3` | `POST https://api.hku.hk/gemini/student/{deployment-id}:generateContent` | 1 / min | 35 / week |
 | **Image Generation (Gemini)** | `gemini-3-pro-image` | `POST https://api.hku.hk/gemini/student/{deployment-id}:generateContent` | 1 / min | 15 / week |
 
 *(Note: Official HKU agentic coding documentation is also available at `https://genai.hku.hk/agentic-ai`.)*
@@ -232,7 +234,7 @@ Because HKU's developer portal documents deployment IDs, endpoint URLs, and rate
 3. **Context Window & Token Allocation (`maxInputTokens` + `maxOutputTokens`):**
    * VS Code calculates total context capacity as `maxInputTokens + maxOutputTokens`.
    * For ~1M-context models (such as GPT-5/6, DeepSeek-V4, Kimi-K3.1, and GLM-5.2), `maxInputTokens` is set to `920000` with `128000` reserved for `maxOutputTokens` (total ~1.05M) to leave room for long completions.
-   * For Gemini models, `maxInputTokens` is set to `1000000` and `maxOutputTokens` to `65536`.
+   * For Gemini models, `maxInputTokens` is generally set to `1000000` and `maxOutputTokens` to `65536`. Gemini Helium has a unified 1,048,576-token context shared across input, thinking, and output, so its VS Code config reserves 65,536 output tokens and sets input to 983,040.
    * *Credit Note:* Large `maxInputTokens` limits allow IDEs to attach larger workspace contexts, which can consume HKU AI Credits faster during multi-turn sessions.
 
 4. **Reasoning Effort Mapping (`supportsReasoningEffort`):**

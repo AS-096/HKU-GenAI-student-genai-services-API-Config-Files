@@ -20,19 +20,19 @@
       "key": "model_chat_completions",
       "value": "gemini-4-hydrogen",
       "type": "string",
-      "description": "Choose one of: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-4-carbon, gemini-4-hydrogen"
+      "description": "Choose one of: gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-helium"
     },
     {
       "key": "deployment_id_stream_generate_content",
-      "value": "gemini-2.5-flash",
+      "value": "gemini-3-flash-preview",
       "type": "string",
-      "description": "Choose one of: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image, gemini-4-carbon, gemini-4-hydrogen, gemini-nano-banana-2.1"
+      "description": "Choose one of: gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-helium, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image, gemini-nano-banana-2.1, gemini-nano-banana-3"
     },
     {
       "key": "deployment_id_generate_content",
-      "value": "gemini-2.5-flash",
+      "value": "gemini-3-flash-preview",
       "type": "string",
-      "description": "Choose one of: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image, gemini-4-carbon, gemini-4-hydrogen, gemini-nano-banana-2.1"
+      "description": "Choose one of: gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-helium, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image, gemini-nano-banana-2.1, gemini-nano-banana-3"
     }
   ],
   "item": [

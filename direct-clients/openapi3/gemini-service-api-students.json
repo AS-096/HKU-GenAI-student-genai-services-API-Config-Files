@@ -14,6 +14,7 @@
     "/chat/completions": {
       "post": {
         "summary": "Chat Completions",
+        "description": "Chat Completions",
         "operationId": "chat-completions",
         "requestBody": {
           "content": {
@@ -49,20 +50,25 @@
           {
             "name": "deployment-id",
             "in": "path",
-            "description": "Acceptable values: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image",
+            "description": "Acceptable values: gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-helium, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image, gemini-nano-banana-2.1, gemini-nano-banana-3",
             "required": true,
             "schema": {
               "enum": [
-                "gemini-2.5-flash",
                 "gemini-3-flash-preview",
                 "gemini-3.1-pro-preview",
                 "gemini-3.5-flash",
+                "gemini-4-carbon",
+                "gemini-4-hydrogen",
+                "gemini-4-neon",
+                "gemini-helium",
                 "gemini-2.5-flash-image",
                 "gemini-3.1-flash-image",
-                "gemini-3-pro-image"
+                "gemini-3-pro-image",
+                "gemini-nano-banana-2.1",
+                "gemini-nano-banana-3"
               ],
               "type": "string",
-              "default": "gemini-2.5-flash"
+              "default": "gemini-3-flash-preview"
             }
           }
         ],
@@ -187,20 +193,25 @@
           {
             "name": "deployment-id",
             "in": "path",
-            "description": "Acceptable values: gemini-2.5-flash, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image",
+            "description": "Acceptable values: gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-helium, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image, gemini-nano-banana-2.1, gemini-nano-banana-3",
             "required": true,
             "schema": {
               "enum": [
-                "gemini-2.5-flash",
                 "gemini-3-flash-preview",
                 "gemini-3.1-pro-preview",
                 "gemini-3.5-flash",
+                "gemini-4-carbon",
+                "gemini-4-hydrogen",
+                "gemini-4-neon",
+                "gemini-helium",
                 "gemini-2.5-flash-image",
                 "gemini-3.1-flash-image",
-                "gemini-3-pro-image"
+                "gemini-3-pro-image",
+                "gemini-nano-banana-2.1",
+                "gemini-nano-banana-3"
               ],
               "type": "string",
-              "default": "gemini-2.5-flash"
+              "default": "gemini-3-flash-preview"
             }
           }
         ],
